@@ -112,7 +112,7 @@ Problemas comuns (falta de memória, porta em uso, modelo não carregando, gatew
 
 ## Contribuição
 
-Contribuições são bem-vindas. Abra uma issue ou pull request. Mantenha commits atômicos e siga as convenções de commit do projeto em [`docs/REGRAS-DE-COMMIT.md`](docs/REGRAS-DE-COMMIT.md).
+Contribuições são bem-vindas. Abra uma issue ou pull request. Mantenha commits atômicos e escreva mensagens de commit claras e descritivas.
 
 ---
 

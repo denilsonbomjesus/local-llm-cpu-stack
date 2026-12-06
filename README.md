@@ -112,7 +112,7 @@ Common issues (out of memory, port in use, model not loading, gateway 400) are c
 
 ## Contributing
 
-Contributions are welcome. Please open an issue or pull request. Keep commits atomic and follow the project's commit conventions in [`docs/REGRAS-DE-COMMIT.md`](docs/REGRAS-DE-COMMIT.md).
+Contributions are welcome. Please open an issue or pull request. Keep commits atomic and write clear, descriptive commit messages.
 
 ---
 
