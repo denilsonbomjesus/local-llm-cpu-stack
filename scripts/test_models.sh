@@ -139,14 +139,32 @@ test_server() {
         return
     fi
 
-    # Faz uma requisicao de chat simples
-    response=$(curl -s -X POST "http://localhost:$port/v1/chat/completions" \
-        -H "Content-Type: application/json" \
-        -d '{
-            "model": "'"$model"'",
-            "messages": [{"role": "user", "content": "hi"}],
-            "max_tokens": 10
-        }' 2>&1)
+    # Faz uma requisicao de chat simples (aguarda o modelo terminar de carregar)
+    response=""
+    local tries=0
+    while [ $tries -lt 12 ]; do
+        response=$(curl -s -X POST "http://localhost:$port/v1/chat/completions" \
+            -H "Content-Type: application/json" \
+            -d '{
+                "model": "'"$model"'",
+                "messages": [{"role": "user", "content": "hi"}],
+                "max_tokens": 10
+            }' 2>&1)
+        if echo "$response" | grep -qi '"content"\|"choices"'; then
+            break
+        fi
+        if echo "$response" | grep -qi '"error"'; then
+            # Pode estar carregando (503 Loading model) — tenta de novo
+            if echo "$response" | grep -qi 'loading'; then
+                sleep 5
+                tries=$((tries + 1))
+                continue
+            fi
+            break
+        fi
+        sleep 5
+        tries=$((tries + 1))
+    done
 
     "$BASE/scripts/manage.sh" stop "$model" >/dev/null 2>&1
 
