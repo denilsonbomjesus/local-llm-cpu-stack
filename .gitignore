@@ -2,5 +2,5 @@ llama.cpp/
 *.gguf
 */venv
 */__pycache__
-docs/
+docs/REGRAS-DE-COMMIT.md
 logs/
