@@ -3,7 +3,7 @@
 BASE=~/llm-stack
 SERVER="$BASE/llama.cpp/build/CPU/bin/llama-server"
 PRESET="$BASE/external/webui-models.ini"
-PORT=8080
+PORT=8091
 SESSION="webui"
 LOG="$BASE/logs/webui.log"
 
@@ -14,7 +14,7 @@ LOG="$BASE/logs/webui.log"
 # carregando cada um sob demanda conforme selecionado na UI.
 #
 # Diferente do manage.sh (1 processo tmux por modelo, portas
-# 80xx), aqui há 1 sessão única "webui" na porta 8080.
+# 80xx), aqui há 1 sessão única "webui" na porta 8091.
 #
 # IMPORTANTE: a RAM é compartilhada com os servidores do
 # manage.sh. Antes de testar modelos pesados (Bonsai 27B),
