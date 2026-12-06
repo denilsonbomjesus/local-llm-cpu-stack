@@ -36,8 +36,8 @@ server_cmd_for() {
         qwen-vl-3b-uncensored) echo "$llama -m $BASE/models/vision/qwen2.5-vl-3b-uncensored-Q4_K_M.gguf --mmproj $BASE/models/vision/qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf -t $THREADS -c $CTX --port 8010" ;;
         bonsai-27b)            echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8011" ;;
         bonsai-27b-nothink)    echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8013" ;;
-        ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
-        ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
+        ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
+        ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
         gemma-4-e2b)           echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8021" ;;
         gemma-4-e2b-nothink)   echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8023" ;;
         gemma-4-e4b)           echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8022" ;;
@@ -52,6 +52,10 @@ server_cmd_for() {
         nanbeige-3b-nothink)   echo "$llama -m $BASE/models/code/Nanbeige4.2-3B-Q4_K_M.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8073" ;;
         minicpm5-1b)           echo "$llama -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8081" ;;
         minicpm5-1b-nothink)   echo "$llama -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8083" ;;
+        lfm3-1.7b)             echo "$llama -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8062" ;;
+        lfm3-1.7b-nothink)      echo "$llama -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8064" ;;
+        lfm3-vl-2b)            echo "$llama -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8015" ;;
+        lfm3-vl-2b-nothink)    echo "$llama -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8017" ;;
         *) echo "" ;;
     esac
 }
@@ -78,7 +82,7 @@ start_model() {
     local cmd
     cmd=$(server_cmd_for "$model")
     if [ -z "$cmd" ]; then
-        echo "Uso: ./manage.sh start {qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway}"
+        echo "Uso: ./manage.sh start {qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|lfm3-1.7b|lfm3-1.7b-nothink|lfm3-vl-2b|lfm3-vl-2b-nothink|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway}"
         return
     fi
 
@@ -94,7 +98,7 @@ function stop_model() {
 
 function status() {
     echo "--- Status dos Modelos (Sessões TMUX) ---"
-    tmux ls 2>/dev/null | grep -E "qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway" || echo "Nenhum serviço rodando no momento."
+    tmux ls 2>/dev/null | grep -E "qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|lfm3-1.7b|lfm3-1.7b-nothink|lfm3-vl-2b|lfm3-vl-2b-nothink|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway" || echo "Nenhum serviço rodando no momento."
 }
 
 # Lógica Principal do Script
@@ -107,7 +111,7 @@ case $1 in
         ;;
     stop-all)
         echo "Finalizando todos os serviços..."
-        for s in qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway; do
+        for s in qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway; do
             stop_model "$s"
         done
         ;;
@@ -143,6 +147,10 @@ case $1 in
         echo "  gemma-4-e4b-vision-nothink - Gemma 4 E4B visão (thinking OFF) [Porta 8034]"
         echo "  dolphin3-3b              - Dolphin3.0 Llama3.2-3B Q4_K_M [Porta 8041]"
         echo "  lfm2.5-1.2b              - Liquid LFM 2.5-1.2B Q8_0 [Porta 8061]"
+        echo "  lfm3-1.7b                - Liquid LFM3 1.7B Q8_0 (thinking) [Porta 8062]"
+        echo "  lfm3-1.7b-nothink        - Liquid LFM3 1.7B (thinking OFF) [Porta 8064]"
+        echo "  lfm3-vl-2b               - Liquid LFM3-VL 2B Q4_K_M + mmproj [Porta 8015]"
+        echo "  lfm3-vl-2b-nothink       - Liquid LFM3-VL 2B (thinking OFF) [Porta 8017]"
         echo "  nanbeige-3b              - Nanbeige4.2-3B Q4_K_M [Porta 8071]"
         echo "  nanbeige-3b-nothink      - Nanbeige4.2-3B (thinking OFF) [Porta 8073]"
         echo "  minicpm5-1b              - MiniCPM5-1B Nemotron-DPO Q8_0 [Porta 8081]"
@@ -161,6 +169,8 @@ case $1 in
         echo "  ./manage.sh start gemma-4-e4b-vision   # Gemma 4 E4B + visão (5.9 GB)"
         echo "  ./manage.sh start dolphin3-3b          # Dolphin3.0 Llama3.2-3B (1.9 GB) [Porta 8041]"
         echo "  ./manage.sh start lfm2.5-1.2b          # Liquid LFM 2.5-1.2B Q8_0 (1.2 GB) [Porta 8061]"
+        echo "  ./manage.sh start lfm3-1.7b            # Liquid LFM3 1.7B Q8_0 (1.85 GB) [Porta 8062]"
+        echo "  ./manage.sh start lfm3-vl-2b           # Liquid LFM3-VL 2B visão [Porta 8015]"
         echo "  ./manage.sh start nanbeige-3b          # Nanbeige4.2-3B Q4_K_M (2.4 GB) [Porta 8071]"
         echo "  ./manage.sh start nanbeige-3b-nothink  # Nanbeige4.2-3B (thinking OFF) [Porta 8073]"
         echo "  ./manage.sh start minicpm5-1b          # MiniCPM5-1B Nemotron-DPO Q8_0 (1.1 GB) [Porta 8081]"

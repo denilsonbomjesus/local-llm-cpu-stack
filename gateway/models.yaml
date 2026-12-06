@@ -66,6 +66,22 @@ models:
     type: code
     endpoint: http://localhost:8061
 
+  lfm3-1.7b:
+    type: text
+    endpoint: http://localhost:8062
+
+  lfm3-1.7b-nothink:
+    type: text
+    endpoint: http://localhost:8064
+
+  lfm3-vl-2b:
+    type: vision
+    endpoint: http://localhost:8015
+
+  lfm3-vl-2b-nothink:
+    type: vision
+    endpoint: http://localhost:8017
+
   nanbeige-3b:
     type: code
     endpoint: http://localhost:8071

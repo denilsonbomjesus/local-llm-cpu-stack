@@ -38,8 +38,8 @@ chat_cmd_for() {
         qwen-vl-3b-uncensored) echo "$cli -m $BASE/models/vision/qwen2.5-vl-3b-uncensored-Q4_K_M.gguf --mmproj $BASE/models/vision/qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf -t $THREADS -c $CTX" ;;
         bonsai-27b)            echo "$cli -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         bonsai-27b-nothink)    echo "$cli -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
-        ternary-bonsai-27b)    echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf -t $THREADS -c $CTX -b $BATCH" ;;
-        ternary-bonsai-27b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
+        ternary-bonsai-27b)    echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
+        ternary-bonsai-27b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e2b)           echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         gemma-4-e2b-nothink)   echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e4b)           echo "$cli -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
@@ -54,6 +54,10 @@ chat_cmd_for() {
         nanbeige-3b-nothink)   echo "$cli -m $BASE/models/code/Nanbeige4.2-3B-Q4_K_M.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         minicpm5-1b)           echo "$cli -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         minicpm5-1b-nothink)   echo "$cli -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
+        lfm3-1.7b)             echo "$cli -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
+        lfm3-1.7b-nothink)      echo "$cli -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
+        lfm3-vl-2b)            echo "$cli -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
+        lfm3-vl-2b-nothink)    echo "$cli -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         *) echo "" ;;
     esac
 }
@@ -136,6 +140,10 @@ function show_help() {
     echo "  gemma-4-e4b-vision-nothink - Gemma 4 E4B visão (thinking OFF) [4.9 GB + 1 GB]"
     echo "  dolphin3-3b             - Dolphin3.0 Llama3.2-3B Q4_K_M ~20-30 tok/s [1.9 GB]"
     echo "  lfm2.5-1.2b             - Liquid LFM 2.5-1.2B Q8_0 ~25-40 tok/s [1.2 GB]"
+    echo "  lfm3-1.7b               - Liquid LFM3 1.7B Q8_0 ~? tok/s [1.85 GB]"
+    echo "  lfm3-1.7b-nothink       - Liquid LFM3 1.7B (thinking OFF) [1.85 GB]"
+    echo "  lfm3-vl-2b              - Liquid LFM3-VL 2B Q4_K_M visão [1.1 GB + 0.2 GB]"
+    echo "  lfm3-vl-2b-nothink      - Liquid LFM3-VL 2B (thinking OFF) [1.1 GB + 0.2 GB]"
     echo "  nanbeige-3b             - Nanbeige4.2-3B Q4_K_M ~18-30 tok/s [2.4 GB]"
     echo "  nanbeige-3b-nothink     - Nanbeige4.2-3B (thinking OFF) resposta direta [2.4 GB]"
     echo "  minicpm5-1b             - MiniCPM5-1B Nemotron-DPO Q8_0 ~30-50 tok/s [1.1 GB]"
