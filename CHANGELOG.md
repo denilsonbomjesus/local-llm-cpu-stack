@@ -1,25 +1,36 @@
 # Changelog
 
 All notable changes to this project are documented here, including models that
-were added, tested, substituted, or removed over the life of the stack. The
-format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+were added, tested, substituted, or removed over the life of the stack. Each
+entry lists the **full Hugging Face repository and the exact GGUF file/quantization**
+that was downloaded, to make test traceability easier. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased] — 2026-12-06
 
 ### Added
 - **Liquid LFM3 family** (collection `LiquidAI/lfm3`) integrated into the stack:
-  - `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/LFM3-1.7B-Q8_0.gguf`, short names `lfm3-1.7b` (port 8062) and `lfm3-1.7b-nothink` (port 8064).
-    - Download: `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf`
-  - `LFM3-VL-2B` (Q4_K_M, ~1.1 GB + `mmproj` Q8_0 ~0.2 GB) → `models/vision/`, short names `lfm3-vl-2b` (port 8015) and `lfm3-vl-2b-nothink` (port 8017).
-    - Download (model): `https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf`
-    - Download (mmproj): `https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf`
+  - `LFM3-1.7B` → `models/text/LFM3-1.7B-Q8_0.gguf`
+    - HF: `LiquidAI/LFM3-1.7B-GGUF` — file `LFM3-1.7B-Q8_0.gguf` (Q8_0, ~1.85 GB)
+    - short names: `lfm3-1.7b` (port 8062), `lfm3-1.7b-nothink` (port 8064)
+    - URL: `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf`
+  - `LFM3-VL-2B` → `models/vision/`
+    - HF: `LiquidAI/LFM3-VL-2B-GGUF` — file `LFM3-VL-2B-Q4_K_M.gguf` (Q4_K_M, ~1.1 GB)
+    - HF: `LiquidAI/LFM3-VL-2B-GGUF` — file `mmproj-LFM3-VL-2B-Q8_0.gguf` (mmproj Q8_0, ~0.2 GB)
+    - short names: `lfm3-vl-2b` (port 8015), `lfm3-vl-2b-nothink` (port 8017)
+    - URLs: `https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf` and `.../mmproj-LFM3-VL-2B-Q8_0.gguf`
   - Registered in `gateway/models.yaml`, `external_config.yaml` and `external/webui-models.ini`; added to `scripts/manage.sh`, `scripts/chat.sh` and `scripts/test_models.sh`.
-  - Reason: add the LFM3 generation (agentic/text + vision) to the local stack.
+  - Reason: add the LFM3 generation (agentic text + vision) to the local stack.
+  - Note: `LFM3-1.7B` is a general text/agent model (not code-specific), hence `models/text/`. `LFM3-VL-2B` is a vision model, hence `models/vision/`.
 - WebUI server port changed from 8080 to 8091 (`scripts/webui.sh`).
 
 ### Changed
-- **Ternary Bonsai 27B → Ternary-Bonsai-2.5-27B**: the old `Ternary-Bonsai-27B-Q2_g64.gguf` (7.2 GB) was replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, ~7.2 GB on disk, stock llama.cpp compatible) in `models/bonsai/`. Short names (`ternary-bonsai-27b`, `ternary-bonsai-27b-nothink`) and ports (8012/8014) are unchanged. Reason: upgrade to the newer Ternary-Bonsai-2.5 release (same ternary 27B family, newer checkpoint).
-  - Download: `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
+- **Ternary Bonsai 27B → Ternary-Bonsai-2.5-27B**: the old `Ternary-Bonsai-27B-Q2_g64.gguf` was replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` in `models/bonsai/`.
+  - Old: HF `prism-ml/Ternary-Bonsai-27B-gguf` — file `Ternary-Bonsai-27B-Q2_g64.gguf` (Q2_0_g64, ~7.2 GB)
+  - New: HF `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` — file `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, ~7.67 GB, stock llama.cpp compatible)
+  - URL: `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
+  - Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+  - Reason: upgrade to the newer Ternary-Bonsai-2.5 release (same ternary 27B family, newer checkpoint).
 - **llama.cpp rebuilt** (pulled `master` and rebuilt `build/CPU`, version 1.1.1-dev build 13035) to support the `lfm3` model architecture required by the new LFM3 GGUFs.
 
 ### Removed
@@ -45,26 +56,50 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [2026-07-29]
 
 ### Added
-- `Dolphin3.0-Llama3.2-3B` (Q4_K_M, ~1.9 GB) → `models/text/`, port 8041.
-- `Lexi-Llama-3-8B-Uncensored` (Q4_K_M, ~4.6 GB) → `models/text/`, port 8051. (Later removed — see 2026-07-29 removals.)
-- `Liquid LFM 2.5-1.2B-Instruct` (Q8_0, ~1.2 GB) → `models/code/`, port 8061.
-- `Nanbeige4.2-3B` (Q4_K_M, ~2.4 GB) + `-nothink` variant → `models/code/`, ports 8071/8073.
-- `MiniCPM5-1B-Agentic-Tooluse` (Q8_0, ~1.1 GB) + `-nothink` variant → `models/code/`, ports 8081/8083.
-- `Gemma 4 E2B` and `E4B` (text + vision, thinking ON/OFF, 8 variants) → `models/text/`, ports 8021–8034.
+- `Dolphin3.0-Llama3.2-3B` → `models/text/Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf`
+  - HF: `bartowski/Dolphin3.0-Llama3.2-3B-GGUF` — file `Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf` (Q4_K_M, ~1.9 GB)
+  - short name: `dolphin3-3b` (port 8041)
+- `Lexi-Llama-3-8B-Uncensored` → `models/text/Lexi-Llama-3-8B-Uncensored_Q4_K_M.gguf` (later removed)
+  - HF: `Orenguteng/Llama-3-8B-Lexi-Uncensored-GGUF` — file `Lexi-Llama-3-8B-Uncensored Q4_K_M` (Q4_K_M, ~4.6 GB)
+  - short name: `lexi8b` (port 8051)
+- `Liquid LFM 2.5-1.2B-Instruct` → `models/code/LFM2.5-1.2B-Instruct-Q8_0.gguf`
+  - HF: `LiquidAI/LFM2.5-1.2B-Instruct-GGUF` — file `LFM2.5-1.2B-Instruct-Q8_0.gguf` (Q8_0, ~1.2 GB)
+  - short name: `lfm2.5-1.2b` (port 8061)
+- `Nanbeige4.2-3B` + `-nothink` → `models/code/Nanbeige4.2-3B-Q4_K_M.gguf`
+  - HF: `owao/Nanbeige4.2-3B-GGUF` — file `Nanbeige4.2-3B-Q4_K_M.gguf` (Q4_K_M, ~2.4 GB)
+  - short names: `nanbeige-3b` (port 8071), `nanbeige-3b-nothink` (port 8073)
+- `MiniCPM5-1B-Agentic-Tooluse` + `-nothink` → `models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf`
+  - HF: `ewinregirgojr/MiniCPM5-1B-Agentic-Tooluse-GGUF` — file `MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf` (Q8_0, ~1.1 GB)
+  - short names: `minicpm5-1b` (port 8081), `minicpm5-1b-nothink` (port 8083)
+- `Gemma 4 E2B` and `E4B` (text + vision, thinking ON/OFF, 8 variants) → `models/text/`
+  - HF: `google/gemma-4-E2B-it-qat-q4_0-gguf` — files `gemma-4-E2B_q4_0-it.gguf` (Q4_0, ~3.2 GB) + `gemma-4-E2B-it-mmproj.gguf`
+  - HF: `google/gemma-4-E4B-it-qat-q4_0-gguf` — files `gemma-4-E4B_q4_0-it.gguf` (Q4_0, ~4.9 GB) + `gemma-4-E4B-it-mmproj.gguf`
+  - short names: `gemma-4-e2b/e4b` (+ `-nothink`, `-vision`, `-vision-nothink`), ports 8021–8034
 - `Qwen2.5-Coder` upgraded from 1.5B to 3B (Q4_K_M, ~2.0 GB). Reason: better coding capability.
+  - HF: `Qwen/Qwen2.5-Coder-3B-Instruct-GGUF` — file `qwen2.5-coder-3b-instruct-q4_k_m.gguf` (Q4_K_M, ~2.0 GB)
+  - short name: `qwen-coder-3b` (port 8003)
 
 ### Changed
 - `Qwen2.5-VL` replaced: old abliterated IQ4_XS checkpoint + mmproj removed; new `Qwen2.5-VL-3B-Uncensored` Q4_K_M (~1.8 GB) + mmproj Q8_0 (~1.3 GB). Reason: better quality/quantization (Q4_K_M) and uncensored variant. Short name changed to `qwen-vl-3b-uncensored`, port 8010.
+  - Old: HF `prithivMLmods/Qwen2.5-VL-Abliterated-Caption-GGUF` — file `qwen2.5-vl-3b-abliterated-caption-it-iq4_xs.gguf` (IQ4_XS, ~1.7 GB) + mmproj Q8_0 (~1.3 GB)
+  - New: HF `mradermacher/Qwen2.5-VL-3B-Instruct-abliterated-GGUF` — file `Qwen2.5-VL-3B-Instruct-abliterated.Q4_K_M.gguf` (Q4_K_M, ~1.8 GB) + mmproj from `lmstudio-community/Qwen2.5-VL-3B-Instruct-GGUF` (`mmproj-model-f16.gguf`, loaded as Q8_0)
 - Short names standardized to `<fabricante>-<modelo>-<tamanho>[-variante]` across scripts, gateway and external config.
 
 ### Removed
-- 5 models that did not perform well (~9.5 GB freed): `qwen2.5-1.5b-instruct` (~1 GB), `gemma-2-2b` (~1 GB), `Lexi-8B` (~4.6 GB), `Ministral-3-3B` (~2 GB) + mmproj (~0.9 GB). Reason: poor performance/quality on the target hardware. (`qwen-text`, `gemma2`, `ministral-agent`, `ministral-vision`, `lexi8b` short names retired.)
-- Old `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` (~1.0 GB) superseded by the 3B build.
+- 5 models that did not perform well (~9.5 GB freed): Reason: poor performance/quality on the target hardware.
+  - `qwen2.5-1.5b-instruct` (~1 GB, quantização não especificada no histórico) — short name `qwen-text` retired
+  - `gemma-2-2b` (~1 GB, quantização não especificada no histórico) — short name `gemma2` retired
+  - `Lexi-8B` (~4.6 GB) — HF `Orenguteng/Llama-3-8B-Lexi-Uncensored-GGUF` — `Lexi-Llama-3-8B-Uncensored Q4_K_M` (Q4_K_M) — short name `lexi8b` retired
+  - `Ministral-3-3B` (~2 GB) + mmproj (~0.9 GB) — HF `unsloth/Ministral-3-3B-Instruct-2512-GGUF` — file `Ministral-3-3B-Instruct-2512-Q4_K_M.gguf` (Q4_K_M) + mmproj — short names `ministral-agent` / `ministral-vision` retired
+- Old `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` (~1.0 GB, Q4_K_M) superseded by the 3B build (HF `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF`).
 
 ## [2026-07-28]
 
 ### Added
-- `Bonsai 27B` (1-bit Q1_0, ~3.6 GB, 89.5% FP16) and `Ternary Bonsai 27B` (Q2_0_g64, ~7.1 GB, 94.6% FP16) → `models/bonsai/`, ports 8011/8012 (+ `-nothink` variants 8013/8014).
+- `Bonsai 27B` (1-bit Q1_0, ~3.6 GB, 89.5% FP16) and `Ternary Bonsai 27B` (Q2_0_g64, ~7.1 GB, 94.6% FP16) → `models/bonsai/`
+  - HF: `prism-ml/Bonsai-27B-gguf` — file `Bonsai-27B-Q1_0.gguf` (Q1_0, ~3.6 GB)
+  - HF: `prism-ml/Ternary-Bonsai-27B-gguf` — file `Ternary-Bonsai-27B-Q2_g64.gguf` (Q2_0_g64, ~7.2 GB)
+  - short names: `bonsai-27b` (port 8011), `ternary-bonsai-27b` (port 8012) (+ `-nothink` variants 8013/8014)
 - OpenVINO backend support (Intel Iris Xe) with dual-build fallback (later removed).
 
 ### Changed
@@ -75,7 +110,8 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Initial project: documentation (PT-BR + EN), gateway (OpenAI-compatible router), external model catalog (n8n), management/chat scripts.
-- Initial models: `qwen-text`, `gemma2`, `qwen-coder`, `ministral-agent`, `ministral-vision`, `vision` (Qwen2.5-VL).
+- Initial models: `qwen-text` (qwen2.5-1.5b-instruct), `gemma2` (gemma-2-2b), `qwen-coder` (qwen2.5-coder), `ministral-agent`, `ministral-vision`, `vision` (Qwen2.5-VL, old abliterated caption IQ4_XS).
 
 ### Notes
 - `.gguf` binaries are gitignored; this changelog records intended downloads and stack integration, not the binaries themselves.
+EOF
