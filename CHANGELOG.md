@@ -8,13 +8,19 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - **Liquid LFM3 family** (collection `LiquidAI/lfm3`) integrated into the stack:
-  - `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/`, short names `lfm3-1.7b` (port 8062) and `lfm3-1.7b-nothink` (port 8064).
+  - `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/LFM3-1.7B-Q8_0.gguf`, short names `lfm3-1.7b` (port 8062) and `lfm3-1.7b-nothink` (port 8064).
+    - Download: `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf`
   - `LFM3-VL-2B` (Q4_K_M, ~1.1 GB + `mmproj` Q8_0 ~0.2 GB) → `models/vision/`, short names `lfm3-vl-2b` (port 8015) and `lfm3-vl-2b-nothink` (port 8017).
-  - Registered in `gateway/models.yaml`, `external_config.yaml` and `external/webui-models.ini`; added to `scripts/manage.sh` and `scripts/chat.sh`.
+    - Download (model): `https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf`
+    - Download (mmproj): `https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf`
+  - Registered in `gateway/models.yaml`, `external_config.yaml` and `external/webui-models.ini`; added to `scripts/manage.sh`, `scripts/chat.sh` and `scripts/test_models.sh`.
+  - Reason: add the LFM3 generation (agentic/text + vision) to the local stack.
 - WebUI server port changed from 8080 to 8091 (`scripts/webui.sh`).
 
 ### Changed
-- **Ternary Bonsai 27B → Ternary-Bonsai-2.5-27B**: the old `Ternary-Bonsai-27B-Q2_g64.gguf` (7.2 GB) was replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, stock llama.cpp compatible) in `models/bonsai/`. Short names (`ternary-bonsai-27b`, `ternary-bonsai-27b-nothink`) and ports (8012/8014) are unchanged. Reason: upgrade to the newer Ternary-Bonsai-2.5 release (same ternary 27B family, newer checkpoint).
+- **Ternary Bonsai 27B → Ternary-Bonsai-2.5-27B**: the old `Ternary-Bonsai-27B-Q2_g64.gguf` (7.2 GB) was replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, ~7.2 GB on disk, stock llama.cpp compatible) in `models/bonsai/`. Short names (`ternary-bonsai-27b`, `ternary-bonsai-27b-nothink`) and ports (8012/8014) are unchanged. Reason: upgrade to the newer Ternary-Bonsai-2.5 release (same ternary 27B family, newer checkpoint).
+  - Download: `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
+- **llama.cpp rebuilt** (pulled `master` and rebuilt `build/CPU`, version 1.1.1-dev build 13035) to support the `lfm3` model architecture required by the new LFM3 GGUFs.
 
 ### Removed
 - Old ternary checkpoint file `models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf` (superseded by `Ternary-Bonsai-2.5-27B-Q2_0.gguf`).

@@ -183,6 +183,8 @@ case "$MODE" in
         test_chat "qwen-vl-3b-uncensored" "Qwen-VL 3B Uncensored (visao)"
         test_chat "dolphin3-3b"     "Dolphin3.0-3B"
         test_chat "lfm2.5-1.2b"     "LFM 2.5-1.2B"
+        test_chat "lfm3-1.7b"       "LFM3-1.7B"
+        test_chat "lfm3-vl-2b"      "LFM3-VL-2B (visao)"
         test_chat "nanbeige-3b"     "Nanbeige4.2-3B"
         test_chat "minicpm5-1b"     "MiniCPM5-1B"
 
@@ -197,6 +199,8 @@ case "$MODE" in
         test_server "qwen-vl-3b-uncensored" 8010 "Qwen-VL 3B Uncensored (visao)"
         test_server "dolphin3-3b"    8041 "Dolphin3.0-3B"
         test_server "lfm2.5-1.2b"    8061 "LFM 2.5-1.2B"
+        test_server "lfm3-1.7b"      8062 "LFM3-1.7B"
+        test_server "lfm3-vl-2b"     8015 "LFM3-VL-2B (visao)"
         test_server "nanbeige-3b"    8071 "Nanbeige4.2-3B"
         test_server "minicpm5-1b"    8081 "MiniCPM5-1B"
 
@@ -215,6 +219,8 @@ case "$MODE" in
         test_chat "qwen-vl-3b-uncensored" "Qwen-VL 3B Uncensored (visao)"
         test_chat "dolphin3-3b"     "Dolphin3.0-3B"
         test_chat "lfm2.5-1.2b"     "LFM 2.5-1.2B"
+        test_chat "lfm3-1.7b"       "LFM3-1.7B"
+        test_chat "lfm3-vl-2b"      "LFM3-VL-2B (visao)"
         test_chat "nanbeige-3b"     "Nanbeige4.2-3B"
         test_chat "minicpm5-1b"     "MiniCPM5-1B"
 
@@ -227,6 +233,8 @@ case "$MODE" in
         test_server "qwen-vl-3b-uncensored" 8010 "Qwen-VL 3B Uncensored (visao)"
         test_server "dolphin3-3b"    8041 "Dolphin3.0-3B"
         test_server "lfm2.5-1.2b"    8061 "LFM 2.5-1.2B"
+        test_server "lfm3-1.7b"      8062 "LFM3-1.7B"
+        test_server "lfm3-vl-2b"     8015 "LFM3-VL-2B (visao)"
         test_server "nanbeige-3b"    8071 "Nanbeige4.2-3B"
         test_server "minicpm5-1b"    8081 "MiniCPM5-1B"
 
