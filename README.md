@@ -26,7 +26,7 @@ LLM Local Stack bundles everything needed to run small-to-medium LLMs locally on
 - 🧠 **CPU inference** via `llama.cpp` (native GGML, no GPU required)
 - 🔀 **OpenAI-compatible Gateway** (FastAPI, port 9000) routing by `model` name
 - 🖼️ **Multimodal vision** models (Qwen2.5-VL, Gemma 4) via `image_url`
-- 💬 **WebUI** (llama.cpp router mode, port 8080) with on-demand model loading
+- 💬 **WebUI** (llama.cpp router mode, port 8091) with on-demand model loading
 - 🛠️ **Manage scripts**: `manage.sh`, `chat.sh`, `webui.sh`
 - 📦 **20+ models** ready: text, code, vision, and 27B Bonsai variants
 
@@ -62,7 +62,7 @@ wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
 ./scripts/manage.sh start gateway
 
 # 5. (optional) Open the WebUI
-./scripts/webui.sh start   # http://localhost:8080
+./scripts/webui.sh start   # http://localhost:8091
 ```
 
 ## Project Structure
@@ -80,7 +80,7 @@ wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
 
 ## Models
 
-20+ models are supported, including Gemma 4 (E2B/E4B), Qwen2.5-Coder, LFM 2.5, Nanbeige, MiniCPM5, Dolphin 3B, and Bonsai 27B (1-bit & ternary). Each has a short name and port. See the [detailed guide](docs/DETAILED_GUIDE_EN.md) for the full list and RAM requirements.
+20+ models are supported, including Gemma 4 (E2B/E4B), Qwen2.5-Coder, LFM 2.5, LFM3 (1.7B text + 2B vision), Nanbeige, MiniCPM5, Dolphin 3B, Bonsai 27B (1-bit) and Ternary-Bonsai-2.5 (27B). Each has a short name and port. See the [detailed guide](docs/DETAILED_GUIDE_EN.md) for the full list and RAM requirements.
 
 ## Usage
 

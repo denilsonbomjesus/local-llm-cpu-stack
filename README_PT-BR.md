@@ -26,7 +26,7 @@ O LLM Local Stack reúne tudo o que é necessário para rodar LLMs pequenos e m�
 - 🧠 **Inferência em CPU** via `llama.cpp` (GGML nativo, sem GPU)
 - 🔀 **Gateway compatível com OpenAI** (FastAPI, porta 9000) roteando por nome de `model`
 - 🖼️ **Modelos de visão multimodal** (Qwen2.5-VL, Gemma 4) via `image_url`
-- 💬 **WebUI** (modo router do llama.cpp, porta 8080) com carregamento sob demanda
+- 💬 **WebUI** (modo router do llama.cpp, porta 8091) com carregamento sob demanda
 - 🛠️ **Scripts de gerenciamento**: `manage.sh`, `chat.sh`, `webui.sh`
 - 📦 **20+ modelos** prontos: texto, código, visão e variantes Bonsai 27B
 
@@ -62,7 +62,7 @@ wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
 ./scripts/manage.sh start gateway
 
 # 5. (opcional) Abrir a WebUI
-./scripts/webui.sh start   # http://localhost:8080
+./scripts/webui.sh start   # http://localhost:8091
 ```
 
 ## Estrutura do projeto

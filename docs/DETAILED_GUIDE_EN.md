@@ -862,3 +862,25 @@ curl http://localhost:8080/v1/chat/completions \
 ### 12.6. Qwen‑VL slow
 - VLMs are heavier than pure LLMs; use for occasional tasks (captioning, not long chat). [huggingface](https://huggingface.co/prithivMLmods/Qwen2.5-VL-Abliterated-Caption-GGUF)
 ```
+---
+
+## 13. Recent additions (2026-12-06)
+
+### Liquid LFM3 family (collection `LiquidAI/lfm3`)
+- `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/LFM3-1.7B-Q8_0.gguf` (short names `lfm3-1.7b` port 8062, `lfm3-1.7b-nothink` port 8064)
+  - Download: `wget -O models/text/LFM3-1.7B-Q8_0.gguf https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf`
+- `LFM3-VL-2B` (Q4_K_M, ~1.1 GB + `mmproj` Q8_0 ~0.2 GB) → `models/vision/` (short names `lfm3-vl-2b` port 8015, `lfm3-vl-2b-nothink` port 8017)
+  - Download (model): `wget -O models/vision/LFM3-VL-2B-Q4_K_M.gguf https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf`
+  - Download (mmproj): `wget -O models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf`
+- Note: `LFM3-1.7B` is a general text/agent model (not code-specific), hence `models/text/`. `LFM3-VL-2B` is a vision model, hence `models/vision/`.
+
+### Ternary-Bonsai-2.5 (replacement)
+- `Ternary-Bonsai-27B-Q2_g64.gguf` (old) replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (~7.67 GB, stock llama.cpp compatible) in `models/bonsai/`.
+  - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
+- Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+
+### WebUI port
+- WebUI now runs on port 8091 (`scripts/webui.sh`).
+
+### llama.cpp
+- Updated/rebuilt to `master` (1.1.1-dev build 13035) to support the `lfm3` architecture.

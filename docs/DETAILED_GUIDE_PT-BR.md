@@ -815,3 +815,26 @@ curl http://localhost:8080/v1/chat/completions \
 - O campo `"model"` no JSON deve bater com a chave em `models.yaml` (`qwen-coder-3b`, `nanbeige-3b`, `bonsai-27b`, etc.).
 ### 12.6. Qwen‑VL lento
 - VLMs são mais pesados que LLMs puros; use para tarefas pontuais (captioning, não chat longo).
+
+---
+
+## 13. Adições recentes (2026-12-06)
+
+### Família Liquid LFM3 (coleção `LiquidAI/lfm3`)
+- `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/LFM3-1.7B-Q8_0.gguf` (short names `lfm3-1.7b` porta 8062, `lfm3-1.7b-nothink` porta 8064)
+  - Download: `wget -O models/text/LFM3-1.7B-Q8_0.gguf https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf`
+- `LFM3-VL-2B` (Q4_K_M, ~1.1 GB + `mmproj` Q8_0 ~0.2 GB) → `models/vision/` (short names `lfm3-vl-2b` porta 8015, `lfm3-vl-2b-nothink` porta 8017)
+  - Download (modelo): `wget -O models/vision/LFM3-VL-2B-Q4_K_M.gguf https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf`
+  - Download (mmproj): `wget -O models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf`
+- Nota: `LFM3-1.7B` é modelo de texto/agentes (não específico de código), por isso em `models/text/`. `LFM3-VL-2B` é modelo de visão, por isso em `models/vision/`.
+
+### Ternary-Bonsai-2.5 (substituição)
+- `Ternary-Bonsai-27B-Q2_g64.gguf` (antigo) substituído por `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (~7.67 GB, compatível com llama.cpp padrão) em `models/bonsai/`.
+  - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
+- Short names/portas inalterados: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+
+### Porta da WebUI
+- WebUI agora roda na porta 8091 (`scripts/webui.sh`).
+
+### llama.cpp
+- Atualizado/recompilado para `master` (1.1.1-dev build 13035) para suportar a arquitetura `lfm3`.
