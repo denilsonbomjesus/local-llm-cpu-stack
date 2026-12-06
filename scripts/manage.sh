@@ -23,6 +23,14 @@ THREADS=8
 CTX=4096
 BATCH=256
 
+
+# ============================================================
+# helper: tmux normaliza nomes de sessão (substitui '.' por '_'),
+# então usamos nomes sanitizados de forma consistente em start/stop/status.
+# ============================================================
+session_name() {
+    echo "${1//./_}"
+}
 # ============================================================
 # helper: monta o comando do servidor para um modelo
 # Padrão de nomes: <fabricante>-<modelo>-<tamanho>[-variante]
@@ -66,7 +74,8 @@ server_cmd_for() {
 # ============================================================
 start_model() {
     local model="$1"
-    local session="$model"
+    local session
+    session=$(session_name "$model")
 
     # --- Caso especial: gateway (não usa llama.cpp) ---
     if [ "$model" = "gateway" ]; then
@@ -93,12 +102,24 @@ start_model() {
 }
 
 function stop_model() {
-    tmux kill-session -t "$1" 2>/dev/null && echo "🛑 $1 parado." || echo "⚠️ $1 não estava rodando."
+    local session
+    session=$(session_name "$1")
+    tmux kill-session -t "$session" 2>/dev/null && echo "🛑 $1 parado." || echo "⚠️ $1 não estava rodando."
 }
 
 function status() {
     echo "--- Status dos Modelos (Sessões TMUX) ---"
-    tmux ls 2>/dev/null | grep -E "qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|lfm3-1.7b|lfm3-1.7b-nothink|lfm3-vl-2b|lfm3-vl-2b-nothink|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway" || echo "Nenhum serviço rodando no momento."
+    local any=0
+    local models="qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway"
+    for m in $models; do
+        if tmux has-session -t "$(session_name "$m")" 2>/dev/null; then
+            echo "  ✅ $m (sessão $(session_name "$m"))"
+            any=1
+        fi
+    done
+    if [ "$any" = "0" ]; then
+        echo "Nenhum serviço rodando no momento."
+    fi
 }
 
 # Lógica Principal do Script

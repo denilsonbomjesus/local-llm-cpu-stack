@@ -25,6 +25,8 @@ THREADS=8
 CTX=4096
 BATCH=256
 
+session_name() { echo "${1//./_}"; }
+
 # ============================================================
 # helper: monta o comando de chat para um modelo
 # Padrão de nomes: <fabricante>-<modelo>-<tamanho>[-variante]
@@ -70,7 +72,7 @@ run_chat() {
     local model="$1"
 
     # Verificar se o servidor desse modelo já está rodando no TMUX
-    if tmux ls 2>/dev/null | grep -q "$model"; then
+    if tmux has-session -t "$(session_name "$model")" 2>/dev/null; then
         echo "⚠️ ERRO: O servidor '$model' está ativo no manage.sh!"
         echo "Pare o servidor primeiro com: ./manage.sh stop $model"
         exit 1
@@ -96,7 +98,7 @@ run_chat() {
         log_file="/dev/null"
     fi
 
-    $cmd -cnv -lv 4 2>>"$log_file"
+    $cmd -lv 4 2>>"$log_file"
 
     # --- RESUMO DE CONTEXTO/MEMÓRIA AO ENCERRAR ---
     # Extrai do log o breakdown de memória (model/context/compute) e os
