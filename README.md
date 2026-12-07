@@ -47,16 +47,13 @@ git clone https://github.com/denilsonbomjesus/local-llm-cpu-stack.git
 cd local-llm-cpu-stack
 # recommended: place at ~/llm-stack
 
-# 2. Build llama.cpp
-cd llama.cpp && mkdir -p build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build . -j"$(nproc)"
+# 2. Provision the shared runtime (~/ai-runtime) and build both engines
+bash scripts/00_init_ai_runtime.sh          # creates the tree + exports env vars
+bash ~/ai-runtime/scripts/build_engines.sh  # static upstream + PrismML (AVX2/FMA)
 
 # 3. Download a model (example: Dolphin 3B)
-mkdir -p ~/llm-stack/models/text
-cd ~/llm-stack/models/text
-wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
-  https://huggingface.co/bartowski/Dolphin3.0-Llama3.2-3B-GGUF/resolve/main/Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf
+./scripts/download_models.sh --alias dolphin3-3b
+# or: ./scripts/download_models.sh --list
 
 # 4. Start the gateway
 ./scripts/manage.sh start gateway
@@ -65,16 +62,35 @@ wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
 ./scripts/webui.sh start   # http://localhost:8091
 ```
 
+> **Paths are not hardcoded.** Engines and weights live in a single shared
+> runtime (`~/ai-runtime` by default) and are resolved through environment
+> variables with relative fallbacks, so the repo itself stays portable:
+>
+> | Variable | Default | Purpose |
+> |---|---|---|
+> | `AI_RUNTIME_DIR` | `~/ai-runtime` | runtime root (engines, models, logs) |
+> | `MODELS_DIR` | `${AI_RUNTIME_DIR}/models` | `.gguf` files |
+> | `LLAMA_UPSTREAM_BIN` | `./engines/llama-upstream/llama-server` | stock engine |
+> | `LLAMA_PRISMML_BIN` | `./engines/llama-prismml/llama-server` | PrismML fork |
+>
+> See [docs/MODELS_AND_RUNTIME.md](docs/MODELS_AND_RUNTIME.md) for the full contract.
+
 ## Project Structure
 
 ```
-~/llm-stack
-├── llama.cpp/        # source + compiled binaries
-├── models/           # .gguf by category (text, code, vision, bonsai)
-├── gateway/          # FastAPI router (port 9000)
-├── scripts/          # manage.sh, chat.sh, webui.sh
-├── external/         # WebUI model catalog
-├── docs/             # detailed guides
+~/ai-runtime                 # shared, not versioned (ext4)
+├── engines/llama-upstream/  # static llama-server (AVX2 + FMA)
+├── engines/llama-prismml/   # static PrismML fork
+├── models/                  # flat .gguf pool
+├── scripts/                 # build/switch/stop/status helpers
+└── logs/
+
+~/llm-stack                  # this repository
+├── config/models.json       # canonical model catalogue
+├── gateway/                 # FastAPI router (port 9000)
+├── scripts/                 # manage, chat, webui, test_models, download_models
+├── external/                # WebUI model presets
+├── docs/                    # detailed guides
 └── external_config.yaml
 ```
 
