@@ -829,6 +829,8 @@ curl http://localhost:8080/v1/chat/completions \
   - Download (mmproj): `wget -O models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf`
 - Nota: `LFM3-1.7B` é modelo de texto/agentes (não específico de código), por isso em `models/text/`. `LFM3-VL-2B` é modelo de visão, por isso em `models/vision/`.
 
+> **Nota (fork PrismML):** os três modelos Bonsai (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B e Ternary-Bonsai-2 9B) **não** rodam no `ggml-org/llama.cpp` padrão — exigem o fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) (kernels Q1_0_g128/PTQ1_0/PQ2_0). Veja [PRISMML_LLAMA_CPP_FORK.md](PRISMML_LLAMA_CPP_FORK.md) para build/instalação. O packing Q2_0 (quando usado) roda no upstream.
+
 ### Ternary-Bonsai-2.5 (substituição)
 - `Ternary-Bonsai-27B-Q2_g64.gguf` (antigo) substituído por `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (~7.67 GB, compatível com llama.cpp padrão) em `models/bonsai/`.
   - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`

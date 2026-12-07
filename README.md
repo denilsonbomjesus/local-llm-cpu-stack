@@ -82,6 +82,8 @@ wget -O Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf \
 
 20+ models are supported, including Gemma 4 (E2B/E4B), Qwen2.5-Coder, LFM 2.5, LFM3 (1.7B text + 2B vision), Nanbeige, MiniCPM5, Dolphin 3B, Bonsai 27B (1-bit), Ternary-Bonsai-2.5 (27B) and Ternary-Bonsai-2 (9B). Each has a short name and port. See the [detailed guide](docs/DETAILED_GUIDE_EN.md) for the full list and RAM requirements.
 
+> **Note:** the three Bonsai models require the [PrismML llama.cpp fork](docs/PRISMML_LLAMA_CPP_FORK.md) (they do not run on stock `ggml-org/llama.cpp`).
+
 ## Usage
 
 ```bash

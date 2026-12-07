@@ -215,7 +215,7 @@ wget -O qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf \
 
 Dois modelos revolucionários da PrismML que cabem no seu setup. O Bonsai 27B é baseado no Qwen3.6-27B com pesos em formato binário (1-bit) ou ternário, atingindo ~90-95% da qualidade FP16 com uma fração do tamanho.
 
-**Pré-requisito:** llama.cpp atualizado (versão >= que suporta Q1_0 e Q2_0_g64).
+**Pré-requisito:** llama.cpp atualizado (versão >= que suporta Q1_0 e Q2_0_g64). Os três modelos Bonsai (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B e Ternary-Bonsai-2 9B) exigem o fork da PrismML do llama.cpp — veja [docs/PRISMML_LLAMA_CPP_FORK.md](PRISMML_LLAMA_CPP_FORK.md).
 
 #### Bonsai 27B 1-bit (Q1_0_g128)
 
@@ -255,7 +255,7 @@ wget -O Ternary-Bonsai-27B-Q2_g64.gguf \
 
 > **Sobre MTP/DSpark:** Ambos os modelos vêm com DSpark drafter, mas ele **não acelera em CPU** (só CUDA). Pule o download do drafter para economizar ~1.8 GB de RAM.
 
-> **Sobre o llama.cpp:** O Q1_0 e Q2_0_g64 já estão **mergeados no mainline** do llama.cpp. Basta dar `git pull` e recompilar o build CPU para suportá-los.
+> **Sobre o llama.cpp:** Os formatos Bonsai usados aqui (Q1_0_g128 1-bit, PTQ1_0 trits densos, PQ2_0 slots de 2 bits) **não** são suportados pelo `ggml-org/llama.cpp` padrão — exigem o fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp). Veja [PRISMML_LLAMA_CPP_FORK.md](PRISMML_LLAMA_CPP_FORK.md) para build/instalação. O Q2_0 (packing padrão) roda no upstream.
 
 ### 3.5. Gemma 4 (E2B & E4B)
 
@@ -866,6 +866,8 @@ curl http://localhost:8080/v1/chat/completions \
 ---
 
 ## 13. Recent additions (2026-12-06)
+
+> **Note (PrismML fork):** all three Bonsai models (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B and Ternary-Bonsai-2 9B) **do not** run on stock `ggml-org/llama.cpp` — they require the [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) fork (Q1_0_g128/PTQ1_0/PQ2_0 kernels). See [PRISMML_LLAMA_CPP_FORK.md](PRISMML_LLAMA_CPP_FORK.md) for build/install. The Q2_0 packing (when used) runs on upstream.
 
 ### Liquid LFM3 family (collection `LiquidAI/lfm3`)
 - `LFM3-1.7B` (Q8_0, ~1.85 GB) → `models/text/LFM3-1.7B-Q8_0.gguf` (short names `lfm3-1.7b` port 8062, `lfm3-1.7b-nothink` port 8064)

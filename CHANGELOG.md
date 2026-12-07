@@ -44,6 +44,7 @@ that was downloaded, to make test traceability easier. The format follows
   - Short names/portas: `ternary-bonsai-9b` (8016), `ternary-bonsai-9b-nothink` (8018).
   - mmproj opcional: `Ternary-Bonsai-2-9B-mmproj-Q8_0.gguf` (~0.62 GB) para suporte a visão.
   - Reason: adicionar a variante ternária 9B (base Qwen3.5-9B, com suporte a visão) ao stack local; o PQ2_0 roda no fork PrismML do llama.cpp (o llama.cpp padrão suporta apenas o packing Q2_0).
+- **Documentação do fork PrismML do llama.cpp**: adicionado `docs/PRISMML_LLAMA_CPP_FORK.md` explicando que os três modelos Bonsai (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B, Ternary-Bonsai-2 9B) exigem o fork [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) (kernels Q1_0_g128/PTQ1_0/PQ2_0) e como compilá-lo; referenciado nos READMEs e guias EN/PT-BR.
 
 ### Removed
 - Old ternary checkpoint file `models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf` (superseded by `Ternary-Bonsai-2.5-27B-Q2_0.gguf`).
