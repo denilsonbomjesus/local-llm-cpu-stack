@@ -10,6 +10,9 @@ BASE=~/llm-stack
 #   rodam no build CPU principal.
 # ============================================================
 LLAMA="$BASE/llama.cpp/build/CPU/bin/llama-server"
+# NOTE: Bonsai models (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B, Ternary-Bonsai-2 9B)
+# require the PrismML fork of llama.cpp instead of stock ggml-org/llama.cpp.
+# See docs/PRISMML_LLAMA_CPP_FORK.md for build/install instructions.
 
 # ============================================================
 # Locale: Força UTF-8 para evitar que caracteres acentuados
