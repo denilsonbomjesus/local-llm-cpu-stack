@@ -31,6 +31,10 @@ models:
     endpoint: http://localhost:9000/v1/chat/completions
   ternary-bonsai-27b-nothink:
     endpoint: http://localhost:9000/v1/chat/completions
+  ternary-bonsai-9b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  ternary-bonsai-9b-nothink:
+    endpoint: http://localhost:9000/v1/chat/completions
 
   # ─────────────────────────────────────────────
   # 💻 CÓDIGO

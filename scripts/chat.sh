@@ -42,6 +42,8 @@ chat_cmd_for() {
         bonsai-27b-nothink)    echo "$cli -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         ternary-bonsai-27b)    echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         ternary-bonsai-27b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
+        ternary-bonsai-9b)     echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
+        ternary-bonsai-9b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e2b)           echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         gemma-4-e2b-nothink)   echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e4b)           echo "$cli -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
@@ -132,6 +134,8 @@ function show_help() {
     echo "  bonsai-27b-nothink      - Bonsai 27B 1-bit (thinking OFF) resposta direta [3.8 GB]"
     echo "  ternary-bonsai-27b      - Bonsai 27B ternário (94.6% FP16) ~2-5 tok/s [7.2 GB]"
     echo "  ternary-bonsai-27b-nothink - Bonsai 27B ternário (thinking OFF) resposta direta [7.2 GB]"
+    echo "  ternary-bonsai-9b       - Bonsai 2 9B ternário (PQ2_0) ~? tok/s [2.42 GB]"
+    echo "  ternary-bonsai-9b-nothink - Bonsai 2 9B ternário (thinking OFF) resposta direta [2.42 GB]"
     echo "  gemma-4-e2b             - Gemma 4 E2B 2.3B (qat-q4_0) ~22-35 tok/s [3.2 GB]"
     echo "  gemma-4-e2b-nothink     - Gemma 4 E2B (thinking OFF) resposta direta [3.2 GB]"
     echo "  gemma-4-e2b-vision      - Gemma 4 E2B + visão (mmproj) [3.2 GB + 1 GB]"

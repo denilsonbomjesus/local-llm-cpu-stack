@@ -46,6 +46,8 @@ server_cmd_for() {
         bonsai-27b-nothink)    echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8013" ;;
         ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
         ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
+        ternary-bonsai-9b)     echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8016" ;;
+        ternary-bonsai-9b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8018" ;;
         gemma-4-e2b)           echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8021" ;;
         gemma-4-e2b-nothink)   echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8023" ;;
         gemma-4-e4b)           echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8022" ;;
@@ -132,7 +134,7 @@ case $1 in
         ;;
     stop-all)
         echo "Finalizando todos os serviços..."
-        for s in qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway; do
+        for s in qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink ternary-bonsai-9b ternary-bonsai-9b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway; do
             stop_model "$s"
         done
         ;;
@@ -158,6 +160,8 @@ case $1 in
         echo "  bonsai-27b-nothink       - Bonsai 27B 1-bit (thinking OFF) [Porta 8013]"
         echo "  ternary-bonsai-27b       - Bonsai 27B ternário (94.6% FP16) ~2-5 tok/s [Porta 8012]"
         echo "  ternary-bonsai-27b-nothink - Bonsai 27B ternário (thinking OFF) [Porta 8014]"
+        echo "  ternary-bonsai-9b         - Bonsai 2 9B ternário (PQ2_0, ~2.42 GB) [Porta 8016]"
+        echo "  ternary-bonsai-9b-nothink - Bonsai 2 9B ternário (thinking OFF) [Porta 8018]"
         echo "  gemma-4-e2b              - Gemma 4 E2B 2.3B ~22-35 tok/s [Porta 8021]"
         echo "  gemma-4-e2b-nothink      - Gemma 4 E2B (thinking OFF) [Porta 8023]"
         echo "  gemma-4-e2b-vision       - Gemma 4 E2B + visão (mmproj) [Porta 8031]"
@@ -184,6 +188,7 @@ case $1 in
         echo "  ./manage.sh start bonsai-27b           # Bonsai 27B 1-bit (3.8 GB)"
         echo "  ./manage.sh start bonsai-27b-nothink   # Bonsai 27B 1-bit (thinking OFF)"
         echo "  ./manage.sh start ternary-bonsai-27b   # Bonsai 27B ternário (7.2 GB)"
+        echo "  ./manage.sh start ternary-bonsai-9b    # Bonsai 2 9B ternário (2.42 GB)"
         echo "  ./manage.sh start gemma-4-e2b          # Gemma 4 E2B 2.3B (3.2 GB)"
         echo "  ./manage.sh start gemma-4-e2b-vision   # Gemma 4 E2B + visão (4.2 GB)"
         echo "  ./manage.sh start gemma-4-e4b          # Gemma 4 E4B 4.5B (4.9 GB)"

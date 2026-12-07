@@ -26,6 +26,14 @@ models:
     type: text
     endpoint: http://localhost:8014
 
+  ternary-bonsai-9b:
+    type: text
+    endpoint: http://localhost:8016
+
+  ternary-bonsai-9b-nothink:
+    type: text
+    endpoint: http://localhost:8018
+
   gemma-4-e2b:
     type: text
     endpoint: http://localhost:8021
