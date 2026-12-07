@@ -672,6 +672,7 @@ curl http://localhost:9000/v1/chat/completions \
 - **Qwen2.5‑Coder‑3B‑Q4_K_M** → ~2.0 GB + ~1 GB overhead + KV cache (~3.0 GB total em 4K ctx)
 - **Bonsai 27B 1-bit** → ~3.9 GB + ~1.3 GB overhead + KV cache (~5.2 GB total em 4K ctx)
 - **Ternary Bonsai 27B (PTQ1_0)** → ~5.93 GB + ~1.2 GB overhead + KV cache (~7.1 GB total em 4K ctx)
+- **Ternary Bonsai 2 9B (PQ2_0)** → ~2.42 GB + ~0.8 GB overhead + KV cache (~3.2 GB total em 4K ctx)
 - **Gemma 4 E2B (texto)** → ~3.2 GB + ~1 GB overhead + KV cache (~4.2 GB total em 4K ctx)
 - **Gemma 4 E2B (visão)** → ~4.2 GB + ~1 GB overhead + KV cache (~5.2 GB total em 4K ctx)
 - **Gemma 4 E4B (texto)** → ~4.9 GB + ~1 GB overhead + KV cache (~5.9 GB total em 4K ctx)
@@ -838,6 +839,12 @@ curl http://localhost:8080/v1/chat/completions \
   - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`
 - Short names/portas inalterados: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
 - Motivo: o PTQ1_0 é o packing denso de trits (1.76 bits/peso); decoda mais rápido (maior tok/s) no fork PrismML, com footprint menor (~5.93 GB vs ~7.67 GB) e perda de qualidade desprezível (mesmos pesos ternários, ~77.2/100 de média em tool-calling agêntico, nível FP16). Requer o fork PrismML do llama.cpp (o llama.cpp padrão rejeita o PTQ1_0 como tipo desconhecido).
+
+### Ternary-Bonsai-2 9B (novo modelo)
+- `Ternary-Bonsai-2-9B-PQ2_0.gguf` (~2.42 GB, PQ2_0, slots de 2 bits, ~2.16 bits/peso) → `models/bonsai/` (short names `ternary-bonsai-9b` porta 8016, `ternary-bonsai-9b-nothink` porta 8018).
+  - Download: `wget -O models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/main/Ternary-Bonsai-2-9B-PQ2_0.gguf`
+  - mmproj opcional para visão: `Ternary-Bonsai-2-9B-mmproj-Q8_0.gguf` (~0.62 GB) → `models/bonsai/` (não baixado por padrão).
+- Motivo: adicionar a variante ternária 9B (base Qwen3.5-9B, com suporte a visão) ao stack local; o PQ2_0 roda no fork PrismML do llama.cpp (o llama.cpp padrão suporta apenas o packing Q2_0).
 
 ### Porta da WebUI
 - WebUI agora roda na porta 8091 (`scripts/webui.sh`).

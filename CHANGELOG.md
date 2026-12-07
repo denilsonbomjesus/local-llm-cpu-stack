@@ -38,6 +38,12 @@ that was downloaded, to make test traceability easier. The format follows
   - URL: `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`
   - Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
   - Reason: higher decode throughput (tok/s) and smaller footprint (5.93 GB vs 7.67 GB, ~22% less VRAM) at negligible quality loss — PTQ1_0 is the dense-trit packing of the same ternary weights (1.76 bits/weight, ~77.2/100 agentic tool-calling average, FP16-level), i.e. better inference speed with minimal quality degradation. Requires the PrismML llama.cpp fork (stock llama.cpp rejects PTQ1_0 as an unknown type).
+- **Ternary-Bonsai-2 9B (novo modelo)**: adicionado `Ternary-Bonsai-2-9B-PQ2_0.gguf` ao stack em `models/bonsai/`.
+  - HF: `prism-ml/Ternary-Bonsai-2-9B-gguf` — file `Ternary-Bonsai-2-9B-PQ2_0.gguf` (PQ2_0, ~2.42 GB, ~2.16 bits/weight, slots de 2 bits)
+  - URL: `https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/main/Ternary-Bonsai-2-9B-PQ2_0.gguf`
+  - Short names/portas: `ternary-bonsai-9b` (8016), `ternary-bonsai-9b-nothink` (8018).
+  - mmproj opcional: `Ternary-Bonsai-2-9B-mmproj-Q8_0.gguf` (~0.62 GB) para suporte a visão.
+  - Reason: adicionar a variante ternária 9B (base Qwen3.5-9B, com suporte a visão) ao stack local; o PQ2_0 roda no fork PrismML do llama.cpp (o llama.cpp padrão suporta apenas o packing Q2_0).
 
 ### Removed
 - Old ternary checkpoint file `models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf` (superseded by `Ternary-Bonsai-2.5-27B-Q2_0.gguf`).
