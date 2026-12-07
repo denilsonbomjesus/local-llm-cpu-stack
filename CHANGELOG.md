@@ -25,6 +25,18 @@ that was downloaded, to make test traceability easier. The format follows
 - WebUI server port changed from 8080 to 8091 (`scripts/webui.sh`).
 
 ### Changed
+- **Runtime compartilhado `~/ai-runtime`** (WSL2/ext4): os 17 arquivos `.gguf`
+  saíram de `models/` e vivem em `~/ai-runtime/models`; as duas engines
+  `llama.cpp` estáticas (upstream `v1.1.1`/`1579b02` e fork PrismML
+  `prism`/`ba8becb`) ficam em `~/ai-runtime/engines`. O catálogo canônico é
+  `~/ai-runtime/catalog/models.json`, espelhado em `config/models.json`.
+- `manage.sh`, `chat.sh`, `webui.sh` e `test_models.sh` passam a resolver
+  modelos/binários por `scripts/lib_models.sh` e pelas variáveis
+  `AI_RUNTIME_DIR`, `MODELS_DIR`, `LLAMA_UPSTREAM_BIN` e `LLAMA_PRISMML_BIN`,
+  com fallback para o layout antigo (`./models`, `./engines`).
+- Adicionados `scripts/00_init_ai_runtime.sh`, `scripts/download_models.sh`,
+  `.env.example` e `docs/MODELS_AND_RUNTIME.md`; os `.ini` do WebUI usam
+  `${MODELS_DIR}` em vez de caminhos absolutos.
 - **Ternary Bonsai 27B → Ternary-Bonsai-2.5-27B**: the old `Ternary-Bonsai-27B-Q2_g64.gguf` was replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` in `models/bonsai/`.
   - Old: HF `prism-ml/Ternary-Bonsai-27B-gguf` — file `Ternary-Bonsai-27B-Q2_g64.gguf` (Q2_0_g64, ~7.2 GB)
   - New: HF `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` — file `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, ~7.67 GB, stock llama.cpp compatible)
