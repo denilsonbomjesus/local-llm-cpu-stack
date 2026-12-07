@@ -1,212 +1,187 @@
 #!/usr/bin/env bash
+# ============================================================================
+# LLM Stack Manager — laboratório local (WSL2)
+#
+#   A tabela de modelos e a resolução de infraestrutura vivem em lib_models.sh:
+#     AI_RUNTIME_DIR   ~/ai-runtime              (infraestrutura compartilhada)
+#     MODELS_DIR       ${AI_RUNTIME_DIR}/models  (fallback ./models)
+#     LLAMA_UPSTREAM_BIN / LLAMA_PRISMML_BIN     (fallback ./engines/...)
+#
+#   Bonsai/Ternary exigem o fork PrismML; os demais usam o upstream.
+#
+#   Uso: ./manage.sh {start|stop|stop-all|status|list|engines} [alvo]
+# ============================================================================
 
-BASE=~/llm-stack
+# shellcheck source=./lib_models.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib_models.sh"
 
-# ============================================================
-# Build único: GGML nativo (CPU)
-#   O build OpenVINO (build/ReleaseOV) foi removido do stack:
-#   nenhum modelo atual o utilizava (todos caíam em fallback
-#   para CPU por bugs de encoding/shape). Todos os modelos
-#   rodam no build CPU principal.
-# ============================================================
-LLAMA="$BASE/llama.cpp/build/CPU/bin/llama-server"
-# NOTE: Bonsai models (Bonsai 27B 1-bit, Ternary-Bonsai-2.5 27B, Ternary-Bonsai-2 9B)
-# require the PrismML fork of llama.cpp instead of stock ggml-org/llama.cpp.
-# See docs/PRISMML_LLAMA_CPP_FORK.md for build/install instructions.
-
-# ============================================================
-# Locale: Força UTF-8 para evitar que caracteres acentuados
-# (português, etc.) apareçam como '?' no terminal.
-# ============================================================
-export LANG=C.UTF-8
-export LC_ALL=C.UTF-8
-
-# Configurações de Hardware (Otimizadas para seu i5-1235U)
-THREADS=8
-CTX=4096
-BATCH=256
-
-
-# ============================================================
-# helper: tmux normaliza nomes de sessão (substitui '.' por '_'),
-# então usamos nomes sanitizados de forma consistente em start/stop/status.
-# ============================================================
-session_name() {
-    echo "${1//./_}"
-}
-# ============================================================
-# helper: monta o comando do servidor para um modelo
-# Padrão de nomes: <fabricante>-<modelo>-<tamanho>[-variante]
-#   -nothink → desliga o modo de raciocínio (--reasoning off)
-#   -vision  → carrega o mmproj (suporte a imagens)
-# ============================================================
 server_cmd_for() {
-    local llama="$LLAMA"
-    case "$1" in
-        qwen-coder-3b)        echo "$llama -m $BASE/models/code/qwen2.5-coder-3b-instruct-q4_k_m.gguf -t $THREADS -c $CTX -b $BATCH --port 8003" ;;
-        qwen-vl-3b-uncensored) echo "$llama -m $BASE/models/vision/qwen2.5-vl-3b-uncensored-Q4_K_M.gguf --mmproj $BASE/models/vision/qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf -t $THREADS -c $CTX --port 8010" ;;
-        bonsai-27b)            echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8011" ;;
-        bonsai-27b-nothink)    echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8013" ;;
-        ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
-        ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
-        ternary-bonsai-9b)     echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8016" ;;
-        ternary-bonsai-9b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2-9B-PQ2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8018" ;;
-        gemma-4-e2b)           echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8021" ;;
-        gemma-4-e2b-nothink)   echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8023" ;;
-        gemma-4-e4b)           echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8022" ;;
-        gemma-4-e4b-nothink)   echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8024" ;;
-        gemma-4-e2b-vision)    echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf --mmproj $BASE/models/text/gemma-4-E2B-it-mmproj.gguf -t $THREADS -c $CTX -b $BATCH --port 8031" ;;
-        gemma-4-e2b-vision-nothink) echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf --mmproj $BASE/models/text/gemma-4-E2B-it-mmproj.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8033" ;;
-        gemma-4-e4b-vision)    echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf --mmproj $BASE/models/text/gemma-4-E4B-it-mmproj.gguf -t $THREADS -c $CTX -b $BATCH --port 8032" ;;
-        gemma-4-e4b-vision-nothink) echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf --mmproj $BASE/models/text/gemma-4-E4B-it-mmproj.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8034" ;;
-        dolphin3-3b)           echo "$llama -m $BASE/models/text/Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf -t $THREADS -c $CTX -b $BATCH --port 8041" ;;
-        lfm2.5-1.2b)           echo "$llama -m $BASE/models/code/LFM2.5-1.2B-Instruct-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8061" ;;
-        nanbeige-3b)           echo "$llama -m $BASE/models/code/Nanbeige4.2-3B-Q4_K_M.gguf -t $THREADS -c $CTX -b $BATCH --port 8071" ;;
-        nanbeige-3b-nothink)   echo "$llama -m $BASE/models/code/Nanbeige4.2-3B-Q4_K_M.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8073" ;;
-        minicpm5-1b)           echo "$llama -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8081" ;;
-        minicpm5-1b-nothink)   echo "$llama -m $BASE/models/code/MiniCPM5-1B-Agentic-Tooluse-Nemotron-DPO.Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8083" ;;
-        lfm3-1.7b)             echo "$llama -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8062" ;;
-        lfm3-1.7b-nothink)      echo "$llama -m $BASE/models/text/LFM3-1.7B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8064" ;;
-        lfm3-vl-2b)            echo "$llama -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8015" ;;
-        lfm3-vl-2b-nothink)    echo "$llama -m $BASE/models/vision/LFM3-VL-2B-Q4_K_M.gguf --mmproj $BASE/models/vision/mmproj-LFM3-VL-2B-Q8_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8017" ;;
-        *) echo "" ;;
-    esac
+    local model="$1"
+    [ -n "${MODEL_FILE[$model]:-}" ] || return 0
+    local bin; bin=$(engine_bin_for "$model")
+    printf '%s -m %s -t %s -c %s -b %s --port %s %s' \
+        "$bin" "$(model_path_for "$model")" "$THREADS" "$CTX" "$BATCH" \
+        "${MODEL_PORT[$model]}" "${MODEL_EXTRA[$model]:-}"
 }
 
-# ============================================================
-# start_model: inicia o servidor em sessão TMUX dedicada
-# (não há mais fallback dinâmico: backend é sempre GGML CPU)
-# ============================================================
 start_model() {
     local model="$1"
-    local session
-    session=$(session_name "$model")
+    local session; session=$(session_name "$model")
 
     # --- Caso especial: gateway (não usa llama.cpp) ---
     if [ "$model" = "gateway" ]; then
-        cd "$BASE/gateway"
+        cd "$BASE/gateway" || return 1
+        # shellcheck disable=SC1091
         source venv/bin/activate 2>/dev/null || true
         tmux new-session -d -s gateway "uvicorn gateway_server:app --host 0.0.0.0 --port 9000"
         echo "🌐 Gateway (Router) iniciado na porta 9000"
-        cd "$BASE"
-        return
+        cd "$BASE" || return 1
+        return 0
     fi
 
-    # Monta o comando do servidor
-    local cmd
-    cmd=$(server_cmd_for "$model")
-    if [ -z "$cmd" ]; then
-        echo "Uso: ./manage.sh start {qwen-coder-3b|qwen-vl-3b-uncensored|bonsai-27b|bonsai-27b-nothink|ternary-bonsai-27b|ternary-bonsai-27b-nothink|gemma-4-e2b|gemma-4-e2b-nothink|gemma-4-e2b-vision|gemma-4-e2b-vision-nothink|gemma-4-e4b|gemma-4-e4b-nothink|gemma-4-e4b-vision|gemma-4-e4b-vision-nothink|dolphin3-3b|lfm2.5-1.2b|lfm3-1.7b|lfm3-1.7b-nothink|lfm3-vl-2b|lfm3-vl-2b-nothink|nanbeige-3b|nanbeige-3b-nothink|minicpm5-1b|minicpm5-1b-nothink|gateway}"
-        return
+    if [ -z "${MODEL_FILE[$model]:-}" ]; then
+        echo "Alvo desconhecido: '$model'"
+        echo "Alvos: gateway $TARGETS"
+        return 2
     fi
 
-    tmux new-session -d -s "$session" "$cmd"
-    local port
-    port=$(echo "$cmd" | sed 's/.*--port \([0-9]\+\).*/\1/')
-    echo "✅ ${model} (GGML nativo CPU) iniciado na porta ${port}"
+    local engine; engine=$(engine_name_for "$model")
+    local bin; bin=$(engine_bin_for "$model")
+    local weights; weights=$(model_path_for "$model")
+
+    if [ ! -x "$bin" ]; then
+        echo "❌ Engine $engine não encontrada: $bin"
+        echo "   Rode: ${RUNTIME}/scripts/build_engines.sh $engine"
+        echo "   (ou defina LLAMA_${engine^^}_BIN)"
+        return 1
+    fi
+    if [ ! -f "$weights" ]; then
+        echo "❌ Pesos ausentes: $weights"
+        echo "   Baixe com: $BASE/scripts/download_models.sh --alias ${MODEL_FILE[$model]}"
+        return 1
+    fi
+
+    tmux new-session -d -s "$session" "$(server_cmd_for "$model")"
+    echo "✅ ${model} (${engine}) iniciado na porta ${MODEL_PORT[$model]} — sessão ${session}"
 }
 
-function stop_model() {
-    local session
-    session=$(session_name "$1")
-    tmux kill-session -t "$session" 2>/dev/null && echo "🛑 $1 parado." || echo "⚠️ $1 não estava rodando."
+stop_model() {
+    local session; session=$(session_name "$1")
+    if tmux kill-session -t "$session" 2>/dev/null; then
+        echo "🛑 $1 parado."
+    else
+        echo "⚠️ $1 não estava rodando."
+    fi
 }
 
-function status() {
-    echo "--- Status dos Modelos (Sessões TMUX) ---"
+status() {
+    echo "--- Status dos Modelos (sessões TMUX) ---"
     local any=0
-    local models="qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway"
-    for m in $models; do
+    for m in $TARGETS gateway; do
         if tmux has-session -t "$(session_name "$m")" 2>/dev/null; then
-            echo "  ✅ $m (sessão $(session_name "$m"))"
+            printf '  ✅ %-32s (sessão %s, %s)\n' "$m" "$(session_name "$m")" "$(engine_name_for "$m")"
             any=1
         fi
     done
-    if [ "$any" = "0" ]; then
-        echo "Nenhum serviço rodando no momento."
-    fi
+    [ "$any" = "0" ] && echo "Nenhum serviço rodando no momento."
 }
 
-# Lógica Principal do Script
-case $1 in
-    start)
-        start_model "$2"
-        ;;
-    stop)
-        stop_model "$2"
-        ;;
+list_models() {
+    echo "MODELS_DIR: $MODELS_DIR"
+    if [ ! -d "$MODELS_DIR" ]; then
+        echo "  (diretório inexistente — rode scripts/00_init_ai_runtime.sh)"
+        return 1
+    fi
+    local total=0 f
+    while IFS= read -r f; do
+        printf '  %8s  %s\n' "$(du -h "$f" | cut -f1)" "$(basename "$f")"
+        total=$((total + 1))
+    done < <(find "$MODELS_DIR" -maxdepth 1 -name '*.gguf' | sort)
+    echo "  total: $total arquivo(s)"
+}
+
+show_engines() {
+    local rc=0 name bin
+    for pair in "upstream:$LLAMA_UPSTREAM" "prismml:$LLAMA_PRISMML"; do
+        name="${pair%%:*}" bin="${pair#*:}"
+        if [ -x "$bin" ]; then
+            printf '%-9s %s | %s\n' "$name" "$bin" "$("$bin" --version 2>&1 | head -1)"
+        else
+            printf '%-9s %s | AUSENTE\n' "$name" "$bin"
+            rc=1
+        fi
+    done
+    printf '%-9s %s\n' "models" "$MODELS_DIR"
+    return "$rc"
+}
+
+usage() {
+    cat <<EOF
+=================================================================
+       🤖 LLM STACK MANAGER — GUIA DE COMANDOS 🤖
+=================================================================
+Uso: ./manage.sh [comando] [alvo]
+
+COMANDOS:
+  start [alvo]    - Inicia o serviço em uma sessão TMUX dedicada
+  stop [alvo]     - Finaliza um serviço específico e libera a RAM
+  stop-all        - Finaliza TODOS os serviços ativos
+  status          - Lista os serviços que estão rodando
+  list            - Lista os .gguf disponíveis em MODELS_DIR
+  engines         - Mostra binários resolvidos e versões
+
+ALVOS DISPONÍVEIS (modelo → engine → porta):
+  qwen-coder-3b              upstream  8003   Qwen2.5-Coder 3B Q4_K_M
+  qwen-vl-3b-uncensored      upstream  8010   Qwen2.5-VL 3B + mmproj
+  bonsai-27b                 prismml   8011   Bonsai 27B 1-bit
+  bonsai-27b-nothink         prismml   8013   Bonsai 27B (thinking OFF)
+  ternary-bonsai-27b         prismml   8012   Bonsai 2.5 27B ternário
+  ternary-bonsai-27b-nothink prismml   8014   Bonsai 2.5 27B ternário (OFF)
+  ternary-bonsai-9b          prismml   8016   Bonsai 2 9B ternário
+  ternary-bonsai-9b-nothink  prismml   8018   Bonsai 2 9B ternário (OFF)
+  gemma-4-e2b                upstream  8021   Gemma 4 E2B
+  gemma-4-e2b-nothink        upstream  8023   Gemma 4 E2B (OFF)
+  gemma-4-e2b-vision         upstream  8031   Gemma 4 E2B + mmproj
+  gemma-4-e2b-vision-nothink upstream  8033   Gemma 4 E2B visão (OFF)
+  gemma-4-e4b                upstream  8022   Gemma 4 E4B
+  gemma-4-e4b-nothink        upstream  8024   Gemma 4 E4B (OFF)
+  gemma-4-e4b-vision         upstream  8032   Gemma 4 E4B + mmproj
+  gemma-4-e4b-vision-nothink upstream  8034   Gemma 4 E4B visão (OFF)
+  dolphin3-3b                upstream  8041   Dolphin3.0 Llama3.2 3B
+  lfm2.5-1.2b                upstream  8061   Liquid LFM 2.5 1.2B
+  lfm3-1.7b                  upstream  8062   Liquid LFM3 1.7B
+  lfm3-1.7b-nothink          upstream  8064   Liquid LFM3 1.7B (OFF)
+  lfm3-vl-2b                 upstream  8015   Liquid LFM3-VL 2B + mmproj
+  lfm3-vl-2b-nothink         upstream  8017   Liquid LFM3-VL 2B (OFF)
+  nanbeige-3b                upstream  8071   Nanbeige4.2-3B
+  nanbeige-3b-nothink        upstream  8073   Nanbeige4.2-3B (OFF)
+  minicpm5-1b                upstream  8081   MiniCPM5-1B Nemotron-DPO
+  minicpm5-1b-nothink        upstream  8083   MiniCPM5-1B (OFF)
+  gateway                    -         9000   Roteador Central (FastAPI)
+
+VARIÁVEIS: AI_RUNTIME_DIR | MODELS_DIR | LLAMA_UPSTREAM_BIN |
+           LLAMA_PRISMML_BIN | THREADS | CTX | BATCH
+
+EXEMPLOS:
+  ./manage.sh start qwen-coder-3b
+  ./manage.sh start ternary-bonsai-27b
+  ./manage.sh engines
+  ./manage.sh list
+  ./manage.sh stop-all
+=================================================================
+EOF
+}
+
+case "${1:-}" in
+    start)    start_model "${2:-}" ;;
+    stop)     stop_model "${2:-}" ;;
     stop-all)
         echo "Finalizando todos os serviços..."
-        for s in qwen-coder-3b qwen-vl-3b-uncensored bonsai-27b bonsai-27b-nothink ternary-bonsai-27b ternary-bonsai-27b-nothink ternary-bonsai-9b ternary-bonsai-9b-nothink gemma-4-e2b gemma-4-e2b-nothink gemma-4-e2b-vision gemma-4-e2b-vision-nothink gemma-4-e4b gemma-4-e4b-nothink gemma-4-e4b-vision gemma-4-e4b-vision-nothink dolphin3-3b lfm2.5-1.2b lfm3-1.7b lfm3-1.7b-nothink lfm3-vl-2b lfm3-vl-2b-nothink nanbeige-3b nanbeige-3b-nothink minicpm5-1b minicpm5-1b-nothink gateway; do
-            stop_model "$s"
-        done
+        for s in $TARGETS gateway; do stop_model "$s" >/dev/null 2>&1; done
+        echo "Concluído."
         ;;
-    status)
-        status
-        ;;
-    *)
-        echo "================================================================="
-        echo "       🤖 LLM STACK MANAGER - GUIA DE COMANDOS 🤖"
-        echo "================================================================="
-        echo "Uso: ./manage.sh [comando] [modelo/serviço]"
-        echo ""
-        echo "COMANDOS:"
-        echo "  start [alvo]    - Inicia o serviço em uma sessão TMUX dedicada"
-        echo "  stop [alvo]     - Finaliza um serviço específico e libera a RAM"
-        echo "  stop-all        - Finaliza TODOS os serviços ativos de uma vez"
-        echo "  status          - Lista os serviços que estão rodando no momento"
-        echo ""
-        echo "ALVOS DISPONÍVEIS (Modelos & Serviços):"
-        echo "  qwen-coder-3b            - Qwen2.5-Coder 3B (Q4_K_M) [Porta 8003]"
-        echo "  qwen-vl-3b-uncensored    - Qwen2.5-VL 3B abliterado (sem censura) Q4_K_M [Porta 8010]"
-        echo "  bonsai-27b               - Bonsai 27B 1-bit (89.5% FP16) ~4-8 tok/s [Porta 8011]"
-        echo "  bonsai-27b-nothink       - Bonsai 27B 1-bit (thinking OFF) [Porta 8013]"
-        echo "  ternary-bonsai-27b       - Bonsai 27B ternário (94.6% FP16) ~2-5 tok/s [Porta 8012]"
-        echo "  ternary-bonsai-27b-nothink - Bonsai 27B ternário (thinking OFF) [Porta 8014]"
-        echo "  ternary-bonsai-9b         - Bonsai 2 9B ternário (PQ2_0, ~2.42 GB) [Porta 8016]"
-        echo "  ternary-bonsai-9b-nothink - Bonsai 2 9B ternário (thinking OFF) [Porta 8018]"
-        echo "  gemma-4-e2b              - Gemma 4 E2B 2.3B ~22-35 tok/s [Porta 8021]"
-        echo "  gemma-4-e2b-nothink      - Gemma 4 E2B (thinking OFF) [Porta 8023]"
-        echo "  gemma-4-e2b-vision       - Gemma 4 E2B + visão (mmproj) [Porta 8031]"
-        echo "  gemma-4-e2b-vision-nothink - Gemma 4 E2B visão (thinking OFF) [Porta 8033]"
-        echo "  gemma-4-e4b              - Gemma 4 E4B 4.5B ~10-15 tok/s [Porta 8022]"
-        echo "  gemma-4-e4b-nothink      - Gemma 4 E4B (thinking OFF) [Porta 8024]"
-        echo "  gemma-4-e4b-vision       - Gemma 4 E4B + visão (mmproj) [Porta 8032]"
-        echo "  gemma-4-e4b-vision-nothink - Gemma 4 E4B visão (thinking OFF) [Porta 8034]"
-        echo "  dolphin3-3b              - Dolphin3.0 Llama3.2-3B Q4_K_M [Porta 8041]"
-        echo "  lfm2.5-1.2b              - Liquid LFM 2.5-1.2B Q8_0 [Porta 8061]"
-        echo "  lfm3-1.7b                - Liquid LFM3 1.7B Q8_0 (thinking) [Porta 8062]"
-        echo "  lfm3-1.7b-nothink        - Liquid LFM3 1.7B (thinking OFF) [Porta 8064]"
-        echo "  lfm3-vl-2b               - Liquid LFM3-VL 2B Q4_K_M + mmproj [Porta 8015]"
-        echo "  lfm3-vl-2b-nothink       - Liquid LFM3-VL 2B (thinking OFF) [Porta 8017]"
-        echo "  nanbeige-3b              - Nanbeige4.2-3B Q4_K_M [Porta 8071]"
-        echo "  nanbeige-3b-nothink      - Nanbeige4.2-3B (thinking OFF) [Porta 8073]"
-        echo "  minicpm5-1b              - MiniCPM5-1B Nemotron-DPO Q8_0 [Porta 8081]"
-        echo "  minicpm5-1b-nothink      - MiniCPM5-1B (thinking OFF) [Porta 8083]"
-        echo "  gateway                  - Roteador Central (FastAPI) [Porta 9000]"
-        echo ""
-        echo "EXEMPLOS PRÁTICOS:"
-        echo "  ./manage.sh start qwen-coder-3b       # Para começar a programar"
-        echo "  ./manage.sh start qwen-vl-3b-uncensored  # Qwen2.5-VL 3B abliterado (visão sem censura)"
-        echo "  ./manage.sh start bonsai-27b           # Bonsai 27B 1-bit (3.8 GB)"
-        echo "  ./manage.sh start bonsai-27b-nothink   # Bonsai 27B 1-bit (thinking OFF)"
-        echo "  ./manage.sh start ternary-bonsai-27b   # Bonsai 27B ternário (7.2 GB)"
-        echo "  ./manage.sh start ternary-bonsai-9b    # Bonsai 2 9B ternário (2.42 GB)"
-        echo "  ./manage.sh start gemma-4-e2b          # Gemma 4 E2B 2.3B (3.2 GB)"
-        echo "  ./manage.sh start gemma-4-e2b-vision   # Gemma 4 E2B + visão (4.2 GB)"
-        echo "  ./manage.sh start gemma-4-e4b          # Gemma 4 E4B 4.5B (4.9 GB)"
-        echo "  ./manage.sh start gemma-4-e4b-vision   # Gemma 4 E4B + visão (5.9 GB)"
-        echo "  ./manage.sh start dolphin3-3b          # Dolphin3.0 Llama3.2-3B (1.9 GB) [Porta 8041]"
-        echo "  ./manage.sh start lfm2.5-1.2b          # Liquid LFM 2.5-1.2B Q8_0 (1.2 GB) [Porta 8061]"
-        echo "  ./manage.sh start lfm3-1.7b            # Liquid LFM3 1.7B Q8_0 (1.85 GB) [Porta 8062]"
-        echo "  ./manage.sh start lfm3-vl-2b           # Liquid LFM3-VL 2B visão [Porta 8015]"
-        echo "  ./manage.sh start nanbeige-3b          # Nanbeige4.2-3B Q4_K_M (2.4 GB) [Porta 8071]"
-        echo "  ./manage.sh start nanbeige-3b-nothink  # Nanbeige4.2-3B (thinking OFF) [Porta 8073]"
-        echo "  ./manage.sh start minicpm5-1b          # MiniCPM5-1B Nemotron-DPO Q8_0 (1.1 GB) [Porta 8081]"
-        echo "  ./manage.sh start minicpm5-1b-nothink  # MiniCPM5-1B (thinking OFF) [Porta 8083]"
-        echo "  ./manage.sh stop nanbeige-3b           # Para finalizar modelo específico"
-        echo "  ./manage.sh stop-all                   # Para finalizar todos os modelos"
-        echo "  ./manage.sh status                     # Para ver o que está ativo"
-        echo "================================================================="
-        ;;
+    status)   status ;;
+    list)     list_models ;;
+    engines)  show_engines ;;
+    *|help|-h|--help) usage ;;
 esac

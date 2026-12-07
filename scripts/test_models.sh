@@ -7,8 +7,9 @@
 # verificando se carregam e respondem sem erros (backend GGML nativo CPU).
 #
 
-BASE=~/llm-stack
-TIMEOUT=60  # segundos para carregar o modelo + responder
+# shellcheck source=./lib_models.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib_models.sh"
+TIMEOUT="${TIMEOUT:-60}"  # segundos para carregar o modelo + responder
 
 PASS=0
 FAIL=0

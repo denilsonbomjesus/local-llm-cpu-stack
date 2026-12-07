@@ -4,3 +4,7 @@ llama.cpp/
 */__pycache__
 docs/REGRAS-DE-COMMIT.md
 logs/
+# Runtime local (opcional): nunca versionar segredos/caminhos pessoais
+.env
+models/*/
+state/
