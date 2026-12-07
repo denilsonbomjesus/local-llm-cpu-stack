@@ -44,8 +44,8 @@ server_cmd_for() {
         qwen-vl-3b-uncensored) echo "$llama -m $BASE/models/vision/qwen2.5-vl-3b-uncensored-Q4_K_M.gguf --mmproj $BASE/models/vision/qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf -t $THREADS -c $CTX --port 8010" ;;
         bonsai-27b)            echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8011" ;;
         bonsai-27b-nothink)    echo "$llama -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8013" ;;
-        ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
-        ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
+        ternary-bonsai-27b)    echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --port 8012" ;;
+        ternary-bonsai-27b-nothink) echo "$llama -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8014" ;;
         gemma-4-e2b)           echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8021" ;;
         gemma-4-e2b-nothink)   echo "$llama -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off --port 8023" ;;
         gemma-4-e4b)           echo "$llama -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --port 8022" ;;

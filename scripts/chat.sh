@@ -40,8 +40,8 @@ chat_cmd_for() {
         qwen-vl-3b-uncensored) echo "$cli -m $BASE/models/vision/qwen2.5-vl-3b-uncensored-Q4_K_M.gguf --mmproj $BASE/models/vision/qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf -t $THREADS -c $CTX" ;;
         bonsai-27b)            echo "$cli -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         bonsai-27b-nothink)    echo "$cli -m $BASE/models/bonsai/Bonsai-27B-Q1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
-        ternary-bonsai-27b)    echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
-        ternary-bonsai-27b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
+        ternary-bonsai-27b)    echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH" ;;
+        ternary-bonsai-27b-nothink) echo "$cli -m $BASE/models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e2b)           echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
         gemma-4-e2b-nothink)   echo "$cli -m $BASE/models/text/gemma-4-E2B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH --jinja --reasoning off" ;;
         gemma-4-e4b)           echo "$cli -m $BASE/models/text/gemma-4-E4B_q4_0-it.gguf -t $THREADS -c $CTX -b $BATCH" ;;
