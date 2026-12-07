@@ -6,7 +6,7 @@ entry lists the **full Hugging Face repository and the exact GGUF file/quantizat
 that was downloaded, to make test traceability easier. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — 2026-12-06
+## [Unreleased] — 2026-12-07
 
 ### Added
 - **Liquid LFM3 family** (collection `LiquidAI/lfm3`) integrated into the stack:
@@ -32,9 +32,16 @@ that was downloaded, to make test traceability easier. The format follows
   - Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
   - Reason: upgrade to the newer Ternary-Bonsai-2.5 release (same ternary 27B family, newer checkpoint).
 - **llama.cpp rebuilt** (pulled `master` and rebuilt `build/CPU`, version 1.1.1-dev build 13035) to support the `lfm3` model architecture required by the new LFM3 GGUFs.
+- **Ternary-Bonsai-2.5-27B: Q2_0 → PTQ1_0 (packing)**: the ternary checkpoint `models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf` was replaced by `Ternary-Bonsai-2.5-27B-PTQ1_0.gguf` in `models/bonsai/`.
+  - Old: HF `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` — file `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (Q2_0, ~7.67 GB, stock llama.cpp compatible)
+  - New: HF `prism-ml/Ternary-Bonsai-2.5-27B-GGUF` — file `Ternary-Bonsai-2.5-27B-PTQ1_0.gguf` (PTQ1_0, ~5.93 GB, dense trits, 1.76 bits/weight, requires the PrismML llama.cpp fork)
+  - URL: `https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`
+  - Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+  - Reason: higher decode throughput (tok/s) and smaller footprint (5.93 GB vs 7.67 GB, ~22% less VRAM) at negligible quality loss — PTQ1_0 is the dense-trit packing of the same ternary weights (1.76 bits/weight, ~77.2/100 agentic tool-calling average, FP16-level), i.e. better inference speed with minimal quality degradation. Requires the PrismML llama.cpp fork (stock llama.cpp rejects PTQ1_0 as an unknown type).
 
 ### Removed
 - Old ternary checkpoint file `models/bonsai/Ternary-Bonsai-27B-Q2_g64.gguf` (superseded by `Ternary-Bonsai-2.5-27B-Q2_0.gguf`).
+- Old ternary checkpoint file `models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf` (superseded by `Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`).
 
 ## [2026-09-18]
 

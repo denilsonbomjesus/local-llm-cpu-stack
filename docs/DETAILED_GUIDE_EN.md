@@ -717,7 +717,7 @@ curl http://localhost:9000/v1/chat/completions \
 
 - **Qwen2.5‑Coder‑3B‑Q4_K_M** → ~2.0 GB + ~1 GB overhead + KV cache (~3.0 GB total at 4K ctx)
 - **Bonsai 27B 1-bit** → ~3.9 GB + ~1.3 GB overhead + KV cache (~5.2 GB total at 4K ctx)
-- **Ternary Bonsai 27B** → ~7.2 GB + ~1.2 GB overhead + KV cache (~8.4 GB total at 4K ctx)
+- **Ternary Bonsai 27B (PTQ1_0)** → ~5.93 GB + ~1.2 GB overhead + KV cache (~7.1 GB total at 4K ctx)
 - **Gemma 4 E2B (texto)** → ~3.2 GB + ~1 GB overhead + KV cache (~4.2 GB total at 4K ctx)
 - **Gemma 4 E2B (visão)** → ~4.2 GB + ~1 GB overhead + KV cache (~5.2 GB total at 4K ctx)
 - **Gemma 4 E4B (texto)** → ~4.9 GB + ~1 GB overhead + KV cache (~5.9 GB total at 4K ctx)
@@ -878,6 +878,12 @@ curl http://localhost:8080/v1/chat/completions \
 - `Ternary-Bonsai-27B-Q2_g64.gguf` (old) replaced by `Ternary-Bonsai-2.5-27B-Q2_0.gguf` (~7.67 GB, stock llama.cpp compatible) in `models/bonsai/`.
   - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-Q2_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0.gguf`
 - Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+
+### Ternary-Bonsai-2.5-27B: Q2_0 → PTQ1_0 (packing)
+- `Ternary-Bonsai-2.5-27B-Q2_0.gguf` replaced by `Ternary-Bonsai-2.5-27B-PTQ1_0.gguf` (~5.93 GB, PrismML llama.cpp fork required) in `models/bonsai/`.
+  - Download: `wget -O models/bonsai/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf`
+- Short names/ports unchanged: `ternary-bonsai-27b` (8012), `ternary-bonsai-27b-nothink` (8014).
+- Reason: PTQ1_0 is the dense-trit packing (1.76 bits/weight); it decodes faster (higher tok/s) on the PrismML fork with a smaller footprint (~5.93 GB vs ~7.67 GB) and negligible quality loss (same ternary weights, ~77.2/100 agentic tool-calling average, FP16-level). Requires the PrismML llama.cpp fork (stock llama.cpp rejects PTQ1_0 as an unknown type).
 
 ### WebUI port
 - WebUI now runs on port 8091 (`scripts/webui.sh`).
