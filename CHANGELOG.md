@@ -34,6 +34,12 @@ that was downloaded, to make test traceability easier. The format follows
     `gateway/models.yaml`, `external_config.yaml` e `external/webui-models.ini`.
   - Benchmark real (autocode, 4096/8192): ~3,16 tok/s de geração, ~5,2 GB de RSS.
 
+### Added
+- **Benchmark dos 5 modelos do autocode** (2026-12-08) em
+  `docs/BENCHMARK_2026-12-08.md`: Qwen 7B 3,55 tok/s; Nanbeige 3B 3,62;
+  Bonsai 9B 3,64; Bonsai 27B Q1 2,11; Bonsai 2.5 27B 0,71. Inclui roteamento
+  plano/ação/escalada e limites de RAM.
+
 ### Changed
 - **Runtime compartilhado `~/ai-runtime`** (WSL2/ext4): os 17 arquivos `.gguf`
   saíram de `models/` e vivem em `~/ai-runtime/models`; as duas engines
