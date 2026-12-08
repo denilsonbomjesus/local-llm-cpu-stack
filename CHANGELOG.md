@@ -24,6 +24,16 @@ that was downloaded, to make test traceability easier. The format follows
   - Note: `LFM3-1.7B` is a general text/agent model (not code-specific), hence `models/text/`. `LFM3-VL-2B` is a vision model, hence `models/vision/`.
 - WebUI server port changed from 8080 to 8091 (`scripts/webui.sh`).
 
+### Added
+- **Qwen2.5 Coder 7B (Q3_K_M)** integrado ao stack: `qwen2.5-coder-7b` (porta
+  8005) e `qwen2.5-coder-7b-nothink` (8007), com o peso
+  `qwen2.5-coder-7b-instruct-q3_k_m.gguf` (3,55 GiB) em `~/ai-runtime/models`.
+  - HF: `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF` — arquivo
+    `qwen2.5-coder-7b-instruct-q3_k_m.gguf`
+  - Registrado em `config/models.json`, `scripts/lib_models.sh`,
+    `gateway/models.yaml`, `external_config.yaml` e `external/webui-models.ini`.
+  - Benchmark real (autocode, 4096/8192): ~3,16 tok/s de geração, ~5,2 GB de RSS.
+
 ### Changed
 - **Runtime compartilhado `~/ai-runtime`** (WSL2/ext4): os 17 arquivos `.gguf`
   saíram de `models/` e vivem em `~/ai-runtime/models`; as duas engines
