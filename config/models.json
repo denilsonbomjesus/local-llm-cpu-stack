@@ -25,7 +25,10 @@
       "size_gib": 5.58,
       "min_available_gib": 8.0,
       "context_size": 24576,
-      "roles": ["plan", "reasoning"],
+      "roles": [
+        "plan",
+        "reasoning"
+      ],
       "notes": "Planejador principal. Exige o fork PrismML.",
       "download_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
     },
@@ -40,7 +43,9 @@
       "size_gib": 2.25,
       "min_available_gib": 4.0,
       "context_size": 24576,
-      "roles": ["fast-prism"],
+      "roles": [
+        "fast-prism"
+      ],
       "notes": "Alternativa rapida PrismML para execucao.",
       "download_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-GGUF"
     },
@@ -55,7 +60,9 @@
       "size_gib": 3.54,
       "min_available_gib": 5.5,
       "context_size": 24576,
-      "roles": ["prism-legacy"],
+      "roles": [
+        "prism-legacy"
+      ],
       "notes": "Geracao anterior dos Bonsai; mantido para comparacao de benchmarks.",
       "download_url": "https://huggingface.co/prism-ml/Bonsai-27B-GGUF"
     },
@@ -70,7 +77,10 @@
       "size_gib": 4.8,
       "min_available_gib": 6.5,
       "context_size": 16384,
-      "roles": ["alternative", "general"],
+      "roles": [
+        "alternative",
+        "general"
+      ],
       "mmproj": "gemma-4-E4B-it-mmproj.gguf",
       "notes": "Bom planejador alternativo; com 16k de contexto cabe em 6,5 GiB.",
       "download_url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf"
@@ -86,7 +96,9 @@
       "size_gib": 3.12,
       "min_available_gib": 4.6,
       "context_size": 16384,
-      "roles": ["light"],
+      "roles": [
+        "light"
+      ],
       "mmproj": "gemma-4-E2B-it-mmproj.gguf",
       "notes": "Variante leve do Gemma 4 para maquinas com pouca RAM.",
       "download_url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf"
@@ -102,24 +114,30 @@
       "size_gib": 1.96,
       "min_available_gib": 3.6,
       "context_size": 24576,
-      "roles": ["general", "code", "fast"],
+      "roles": [
+        "general",
+        "code",
+        "fast"
+      ],
       "notes": "Executor rapido e leve; bom para micro-correcoes.",
       "download_url": "https://huggingface.co/bartowski/Qwen2.5-Coder-3B-Instruct-GGUF"
     },
     {
       "alias": "qwen2.5-coder-7b",
-      "display": "Qwen2.5 Coder 7B (IQ4_XS)",
+      "display": "Qwen2.5 Coder 7B (Q3_K_M)",
       "engine": "upstream",
-      "file": "Qwen2.5-Coder-7B-Instruct-IQ4_XS.gguf",
+      "file": "qwen2.5-coder-7b-instruct-q3_k_m.gguf",
       "family": "qwen",
       "params": "7B",
-      "quantization": "IQ4_XS",
-      "size_gib": 3.93,
-      "min_available_gib": 6.5,
+      "quantization": "Q3_K_M",
+      "size_gib": 3.55,
+      "min_available_gib": 6.0,
       "context_size": 24576,
-      "roles": ["code-advanced"],
-      "notes": "Executor principal do plano original; exige download (~4 GiB).",
-      "download_url": "https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-GGUF"
+      "roles": [
+        "code-advanced"
+      ],
+      "notes": "Executor de codigo mais forte; Q3_K_M equilibra qualidade e RAM.",
+      "download_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q3_k_m.gguf"
     },
     {
       "alias": "qwen2.5-vl-3b",
@@ -132,7 +150,9 @@
       "size_gib": 1.8,
       "min_available_gib": 3.4,
       "context_size": 16384,
-      "roles": ["vision"],
+      "roles": [
+        "vision"
+      ],
       "mmproj": "qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf",
       "notes": "Multimodal; carregue o mmproj junto para imagens."
     },
@@ -147,7 +167,9 @@
       "size_gib": 1.02,
       "min_available_gib": 2.4,
       "context_size": 16384,
-      "roles": ["vision"],
+      "roles": [
+        "vision"
+      ],
       "mmproj": "mmproj-LFM3-VL-2B-Q8_0.gguf",
       "notes": "Visao leve."
     },
@@ -162,7 +184,9 @@
       "size_gib": 1.72,
       "min_available_gib": 3.0,
       "context_size": 16384,
-      "roles": ["light"]
+      "roles": [
+        "light"
+      ]
     },
     {
       "alias": "lfm2.5-1.2b",
@@ -175,7 +199,10 @@
       "size_gib": 1.16,
       "min_available_gib": 2.2,
       "context_size": 16384,
-      "roles": ["tiny", "code"]
+      "roles": [
+        "tiny",
+        "code"
+      ]
     },
     {
       "alias": "minicpm5-1b-agentic",
@@ -188,7 +215,9 @@
       "size_gib": 1.07,
       "min_available_gib": 2.6,
       "context_size": 16384,
-      "roles": ["tiny"],
+      "roles": [
+        "tiny"
+      ],
       "notes": "Modelo minimo com treino de tool calling; ideal para validar o harness."
     },
     {
@@ -202,7 +231,9 @@
       "size_gib": 2.4,
       "min_available_gib": 4.2,
       "context_size": 24576,
-      "roles": ["code"]
+      "roles": [
+        "code"
+      ]
     },
     {
       "alias": "dolphin3-3b",
@@ -215,7 +246,9 @@
       "size_gib": 1.88,
       "min_available_gib": 3.6,
       "context_size": 16384,
-      "roles": ["general"]
+      "roles": [
+        "general"
+      ]
     }
   ]
 }

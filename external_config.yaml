@@ -41,6 +41,10 @@ models:
   # ─────────────────────────────────────────────
   qwen-coder-3b:
     endpoint: http://localhost:9000/v1/chat/completions
+  qwen-coder-7b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  qwen-coder-7b-nothink:
+    endpoint: http://localhost:9000/v1/chat/completions
   lfm2.5-1.2b:
     endpoint: http://localhost:9000/v1/chat/completions
   nanbeige-3b:

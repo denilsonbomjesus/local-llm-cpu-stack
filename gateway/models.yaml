@@ -6,6 +6,14 @@ models:
     type: code
     endpoint: http://localhost:8003
 
+  qwen-coder-7b:
+    type: code
+    endpoint: http://localhost:8005
+
+  qwen-coder-7b-nothink:
+    type: code
+    endpoint: http://localhost:8007
+
   qwen-vl-3b-uncensored:
     type: vision
     endpoint: http://localhost:8010

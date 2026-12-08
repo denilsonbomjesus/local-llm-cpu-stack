@@ -32,6 +32,8 @@ BATCH="${BATCH:-256}"
 
 declare -A MODEL_FILE=(
     [qwen-coder-3b]="qwen2.5-coder-3b-instruct-q4_k_m.gguf"
+    [qwen-coder-7b]="qwen2.5-coder-7b-instruct-q3_k_m.gguf"
+    [qwen-coder-7b-nothink]="qwen2.5-coder-7b-instruct-q3_k_m.gguf"
     [qwen-vl-3b-uncensored]="qwen2.5-vl-3b-uncensored-Q4_K_M.gguf"
     [bonsai-27b]="Bonsai-27B-Q1_0.gguf"
     [bonsai-27b-nothink]="Bonsai-27B-Q1_0.gguf"
@@ -61,6 +63,8 @@ declare -A MODEL_FILE=(
 
 declare -A MODEL_PORT=(
     [qwen-coder-3b]=8003
+    [qwen-coder-7b]=8005
+    [qwen-coder-7b-nothink]=8007
     [qwen-vl-3b-uncensored]=8010
     [bonsai-27b]=8011
     [bonsai-27b-nothink]=8013
