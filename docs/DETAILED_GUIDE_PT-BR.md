@@ -124,6 +124,21 @@ wget -O qwen2.5-coder-3b-instruct-q4_k_m.gguf \
 ```
 
 
+#### Qwen2.5-Coder-7B-Instruct-Q3_K_M.gguf
+
+Repo oficial GGUF: `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF`. [huggingface](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF)
+
+Arquivo: `qwen2.5-coder-7b-instruct-q3_k_m.gguf` (3,55 GiB, Q3_K_M). Short names:
+`qwen-coder-7b` (porta 8005) e `qwen-coder-7b-nothink` (8007).
+
+```bash
+cd "$MODELS_DIR"
+wget -O qwen2.5-coder-7b-instruct-q3_k_m.gguf \
+  https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q3_k_m.gguf
+```
+
+Benchmark real no runtime: ~3,16 tok/s de geração e ~5,2 GB de RSS em 4096/8192.
+
 #### Liquid LFM 2.5-1.2B-Instruct (Q8_0)
 
 O **LFM 2.5 (Liquid Foundation Model 2.5)** é um modelo compacto de 1.2B parâmetros da LiquidAI, otimizado para código e raciocínio com qualidade excepcional graças à quantização Q8_0 (8-bit, quase sem perda).
