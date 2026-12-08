@@ -100,6 +100,9 @@ bash ~/ai-runtime/scripts/build_engines.sh  # static upstream + PrismML (AVX2/FM
 
 > **Note:** the three Bonsai models require the [PrismML llama.cpp fork](docs/PRISMML_LLAMA_CPP_FORK.md) (they do not run on stock `ggml-org/llama.cpp`).
 
+Benchmark real dos 5 modelos usados pelo autocode (plano/ação/escalada) e
+roteamento recomendado: [docs/BENCHMARK_2026-12-08.md](docs/BENCHMARK_2026-12-08.md).
+
 ## Usage
 
 ```bash
