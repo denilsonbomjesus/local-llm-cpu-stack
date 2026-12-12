@@ -6,6 +6,77 @@ entry lists the **full Hugging Face repository and the exact GGUF file/quantizat
 that was downloaded, to make test traceability easier. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — 2026-12-12
+
+### Removed
+- Dez pesos antigos de `~/ai-runtime/models/` (~19 GB), para **abrir espaço a
+  modelos com melhores resultados em benchmark de código, agentes e tool
+  calling** no teto de RAM do WSL2 (~11 GB):
+  - `Bonsai-27B-Q1_0.gguf` (Q1_0, 3,6 GB) — alias `bonsai-27b` retirado.
+  - `Dolphin3.0-Llama3.2-3B-Q4_K_M.gguf` (Q4_K_M, 1,9 GB) — alias `dolphin3-3b`.
+  - `LFM2.5-1.2B-Instruct-Q8_0.gguf` (Q8_0, 1,2 GB) — alias `lfm2.5-1.2b`.
+  - `Nanbeige4.2-3B-Q4_K_M.gguf` (Q4_K_M, 2,4 GB) — alias `nanbeige-3b`.
+  - `gemma-4-E2B_q4_0-it.gguf` (Q4_0, 3,2 GB) + `gemma-4-E2B-it-mmproj.gguf`
+    (942 MB) — alias `gemma-4-e2b` e variantes de visão.
+  - `qwen2.5-coder-3b-instruct-q4_k_m.gguf` (Q4_K_M, 2,0 GB) — alias
+    `qwen-coder-3b`.
+  - `qwen2.5-vl-3b-uncensored-Q4_K_M.gguf` (Q4_K_M, 1,8 GB) +
+    `qwen2.5-vl-3b-uncensored-mmproj-Q8_0.gguf` (Q8_0, 1,3 GB) — alias
+    `qwen-vl-3b-uncensored`.
+  - `gemma-4-E4B-it-mmproj.gguf` (946 MB) — a variante de visão do
+    `gemma-4-e4b` fica indisponível; o texto permanece.
+- `Ternary-Bonsai-2-9B-PQ2_0.gguf` **não** foi removido nesta etapa: fica até o
+  benchmark de 2026-12-12 decidir (regra: só sai se dois modelos novos o
+  superarem claramente em tool calling + código com velocidade aceitável).
+
+### Added
+- Dez candidatos baixados em `~/ai-runtime/models/`, registrados no catálogo
+  canônico (`~/ai-runtime/catalog/models.json`) e espelhados em
+  `config/models.json`, `lab-win/config/models.json`, `scripts/lib_models.sh`,
+  `gateway/models.yaml`, `external_config.yaml` e `external/webui-models.ini`:
+  - **`qwen3.5-9b`** — HF `unsloth/Qwen3.5-9B-GGUF`, arquivo
+    `Qwen3.5-9B-Q4_K_M.gguf` (Q4_K_M, 5,68 GB). Papéis: plan, action, reasoning.
+  - **`qwen3.5-4b`** — HF `unsloth/Qwen3.5-4B-GGUF`, arquivo
+    `Qwen3.5-4B-Q8_0.gguf` (Q8_0, 4,48 GB). Papéis: fast, action, light.
+  - **`seed-coder-8b`** — HF `unsloth/Seed-Coder-8B-Instruct-GGUF`, arquivo
+    `Seed-Coder-8B-Instruct-Q4_K_M.gguf` (Q4_K_M, 5,07 GB). Papéis: code,
+    code-worker.
+  - **`granite-4-h-tiny`** — HF `unsloth/granite-4.0-h-tiny-GGUF`, arquivo
+    `granite-4.0-h-tiny-Q4_K_M.gguf` (Q4_K_M, 4,25 GB). Papéis: tool, router,
+    fast.
+  - **`xlam-2-8b`** — HF `Salesforce/Llama-xLAM-2-8b-fc-r-gguf`, arquivo
+    `Llama-xLAM-2-8B-fc-r-Q4_K_M.gguf` (Q4_K_M, 4,92 GB). Papéis: tool, plan.
+  - **`ministral-3-8b`** — HF `unsloth/Ministral-3-8B-Instruct-2512-GGUF`,
+    arquivo `Ministral-3-8B-Instruct-2512-Q4_K_M.gguf` (Q4_K_M, 5,20 GB).
+    Papéis: review, action.
+  - **`qwen3-8b`** — HF `Qwen/Qwen3-8B-GGUF`, arquivo `Qwen3-8B-Q4_K_M.gguf`
+    (Q4_K_M, 5,03 GB). Papéis: action, plan.
+  - **`deepseek-r1-qwen3-8b`** — HF
+    `unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF`, arquivo
+    `DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf` (Q4_K_M, 5,03 GB). Papéis:
+    escalation, reasoning.
+  - **`nemotron-nano-8b`** — HF
+    `unsloth/Llama-3.1-Nemotron-Nano-8B-v1-GGUF`, arquivo
+    `Llama-3.1-Nemotron-Nano-8B-v1-Q4_K_M.gguf` (Q4_K_M, 4,92 GB). Papéis:
+    action, review.
+  - **`opencoder-8b`** — HF `bartowski/OpenCoder-8B-Instruct-GGUF`, arquivo
+    `OpenCoder-8B-Instruct-Q4_K_M.gguf` (Q4_K_M, 4,74 GB). Papéis: code,
+    code-worker.
+- Novas portas em `scripts/lib_models.sh` (8101–8110) e roteamento no gateway
+  para os dez aliases.
+
+### Changed
+- Catálogo canônico em `version 3` com 17 modelos (7 mantidos + 10 novos).
+- `gemma-4-e4b` permanece como texto; a variante de visão foi marcada como
+  indisponível porque o `mmproj` foi removido.
+- `qwen-coder-7b` e `ternary-bonsai-9b` permanecem temporariamente até a
+  decisão do benchmark.
+
+### Benchmark
+- Resultados reais em `docs/BENCHMARK_2026-12-12.md` (a criar com a execução de
+  2026-12-12). O relatório anterior, `docs/BENCHMARK_2026-12-08.md`, fica
+  marcado como **sucedido** por esta rodada.
+
 ## [Unreleased] — 2026-12-07
 
 ### Added

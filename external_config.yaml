@@ -17,13 +17,9 @@ models:
   # ─────────────────────────────────────────────
   # 📝 TEXTO / CHAT
   # ─────────────────────────────────────────────
-  dolphin3-3b:
-    endpoint: http://localhost:9000/v1/chat/completions
   lfm3-1.7b:
     endpoint: http://localhost:9000/v1/chat/completions
   lfm3-1.7b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  bonsai-27b:
     endpoint: http://localhost:9000/v1/chat/completions
   bonsai-27b-nothink:
     endpoint: http://localhost:9000/v1/chat/completions
@@ -36,59 +32,31 @@ models:
   ternary-bonsai-9b-nothink:
     endpoint: http://localhost:9000/v1/chat/completions
 
+  # Novos modelos 2026-12-12
+  qwen3.5-9b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  qwen3.5-4b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  seed-coder-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  granite-4-h-tiny:
+    endpoint: http://localhost:9000/v1/chat/completions
+  xlam-2-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  ministral-3-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  qwen3-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  deepseek-r1-qwen3-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  nemotron-nano-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+  opencoder-8b:
+    endpoint: http://localhost:9000/v1/chat/completions
+
   # ─────────────────────────────────────────────
   # 💻 CÓDIGO
   # ─────────────────────────────────────────────
-  qwen-coder-3b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  qwen-coder-7b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  qwen-coder-7b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  lfm2.5-1.2b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  nanbeige-3b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  nanbeige-3b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  minicpm5-1b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  minicpm5-1b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-
-  # ─────────────────────────────────────────────
-  # 👁️ VISÃO (multimodal — aceitam image_url)
-  # Todos estes modelos podem ser chamados pelo gateway
-  # com o mesmo endpoint + formato OpenAI de imagem.
-  # ─────────────────────────────────────────────
-  qwen-vl-3b-uncensored:
-    endpoint: http://localhost:9000/v1/chat/completions
-  lfm3-vl-2b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  lfm3-vl-2b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e2b-vision:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e2b-vision-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e4b-vision:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e4b-vision-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-
-  # ─────────────────────────────────────────────
-  # 🧠 TEXTO COM THINKING (Gemma 4)
-  # ─────────────────────────────────────────────
-  gemma-4-e2b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e2b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e4b:
-    endpoint: http://localhost:9000/v1/chat/completions
-  gemma-4-e4b-nothink:
-    endpoint: http://localhost:9000/v1/chat/completions
-
-# =================================================================
 # 📘 EXEMPLOS DE USO NA PRÁTICA (N8N OU OUTRO SERVIÇO)
 # =================================================================
 

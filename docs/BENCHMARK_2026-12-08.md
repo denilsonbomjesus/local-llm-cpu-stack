@@ -1,5 +1,9 @@
 # Benchmark e roteamento de modelos — 2026-12-08
 
+> **Sucedido pelo benchmark de 2026-12-12** (`docs/BENCHMARK_2026-12-12.md`).
+> Os modelos abaixo foram removidos ou reavaliados na rodada de 12/12; este
+> documento fica como registro histórico da baseline anterior.
+
 Execução real no runtime `~/ai-runtime` (WSL2, 6 vCPU, i5-1235U, 16 GB, sem GPU),
 contexto 4096, tarefas `code` e `refactor`, 128 tokens por tarefa.
 
